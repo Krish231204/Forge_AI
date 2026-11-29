@@ -1,0 +1,17 @@
+We are Meridian Marine Services, a ship-management company with about 400
+shore staff in Mumbai and Singapore. Our HR team spends most of its day
+answering the same policy questions over email: how much annual leave someone
+has, whether they can carry it over, when a doctor's note is needed, what the
+daily allowance is for a trip to Europe, how late an expense claim can be
+filed, and whether a particular gift from a supplier needs declaring.
+
+Build us an assistant that answers those questions from our own policy
+documents, so that staff stop guessing and HR stops re-typing the same
+answers. It must quote the policy section it is relying on, because people
+forward these answers to their managers. It should also handle medical
+insurance claim questions, which is the other thing people ask us about.
+
+It must never invent a number. A wrong leave balance or a wrong allowance rate
+creates a payroll dispute, so when our policies do not cover something the
+assistant should say so plainly and point the person at HR rather than
+producing a plausible figure.

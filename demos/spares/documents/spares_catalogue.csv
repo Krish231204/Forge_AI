@@ -1,0 +1,25 @@
+part_number,description,category,equipment,unit_price_usd,lead_time_days,supplier,condition
+RX-240,Fuel injector nozzle,Engine,MAN B&W 6S50MC,412.5,14,Nordvik Marine,new
+RX-241,Fuel injector nozzle (reconditioned),Engine,MAN B&W 6S50MC,188.0,7,Nordvik Marine,reconditioned
+PM-115,Cylinder head gasket,Engine,Wartsila 6L32,96.75,10,Baltic Spares AB,new
+PM-118,Piston ring set,Engine,Wartsila 6L32,1240.0,21,Baltic Spares AB,new
+TB-907,Turbocharger bearing kit,Engine,ABB TPL65,2310.0,28,Hanseatic Turbo,new
+TB-908,Turbocharger nozzle ring,Engine,ABB TPL65,3180.0,35,Hanseatic Turbo,new
+DK-330,Mooring rope 60mm polyester,Deck,Universal,845.0,5,Coastline Supply,new
+DK-331,Mooring rope 48mm polyester,Deck,Universal,610.0,5,Coastline Supply,new
+DK-412,"Hatch cover rubber seal, per metre",Deck,MacGregor,38.2,9,Coastline Supply,new
+DK-455,Anchor chain shackle 76mm,Deck,Universal,274.0,12,Coastline Supply,new
+EL-201,Emergency generator AVR,Electrical,Stamford S4L,1595.0,18,Nordvik Marine,new
+EL-205,Navigation light bulb 24V,Electrical,Universal,14.4,3,Coastline Supply,new
+EL-218,Shore power connector 125A,Electrical,Universal,486.0,11,Nordvik Marine,new
+PU-502,Ballast pump mechanical seal,Pumps,Desmi S150,322.0,16,Baltic Spares AB,new
+PU-503,Ballast pump impeller,Pumps,Desmi S150,708.5,24,Baltic Spares AB,new
+PU-540,Bilge pump diaphragm,Pumps,Wilden P400,142.0,8,Baltic Spares AB,new
+SF-010,"Immersion suit, adult",Safety,Universal,198.0,6,Coastline Supply,new
+SF-022,EEBD 15-minute,Safety,Universal,356.0,13,Coastline Supply,new
+SF-031,Fire hose 20m with coupling,Safety,Universal,167.5,7,Coastline Supply,new
+AC-700,Air compressor valve plate,Engine,Sperre HL2/77,529.0,19,Hanseatic Turbo,new
+AC-701,Air compressor valve plate (recon),Engine,Sperre HL2/77,244.0,10,Hanseatic Turbo,reconditioned
+HY-150,Hydraulic hose assembly 1 inch,Hydraulics,Universal,88.9,4,Nordvik Marine,new
+HY-162,Steering gear hydraulic filter,Hydraulics,Rolls-Royce SR720,203.75,15,Nordvik Marine,new
+HY-180,Deck crane hydraulic pump,Hydraulics,TTS 25t,4120.0,42,Hanseatic Turbo,new
