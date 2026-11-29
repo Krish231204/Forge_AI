@@ -1,0 +1,6 @@
+# Everything here is imported by the code. Nothing is declared speculatively.
+pydantic==2.13.4        # every stage's schema contract
+httpx==0.28.1           # Ollama HTTP client
+rank-bm25==0.2.2        # lexical retrieval; embeddings come from Ollama
+pypdf==6.1.1            # PDF documents in a corpus
+pytest==9.1.1           # tests only
