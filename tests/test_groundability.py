@@ -289,3 +289,27 @@ class TestGenericTopicWords:
         _, coverage, unknown = _topic_coverage("General information", retriever, stems)
         assert not unknown and coverage == 1.0
         assert _grade(False, coverage, unknown)[0] is None
+
+
+def test_generic_word_list_is_stored_stemmed():
+    """Topics are stemmed before the list is subtracted, so an unstemmed
+    entry silently never matches.
+
+    This was a live bug: "quantities" stems to "quantitie", the list held
+    "quantities", so the word survived as a decisive topic term. The corpus
+    does not contain it either, so the guard graded "Calculation of extended
+    prices for quantities" as blocking -- putting the arithmetic the brief
+    asks for, and the calculator is attached for, on the refuse list.
+    """
+    from forge.intake import _stem_word
+    unstemmed = {w for w in _GENERIC_TOPIC_WORDS if _stem_word(w) != w}
+    assert not unstemmed, f"these entries can never match: {sorted(unstemmed)}"
+
+
+def test_the_arithmetic_topic_is_not_flagged(spares):
+    """Regression for the false blocking flag the spares run produced."""
+    retriever, stems = spares
+    _, coverage, unknown = _topic_coverage(
+        "Calculation of extended prices for quantities", retriever, stems)
+    assert not unknown, f"still decisive: {sorted(unknown)}"
+    assert _grade(False, coverage, unknown)[0] is None

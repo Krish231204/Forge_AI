@@ -47,7 +47,23 @@ FULL_COVERAGE = 0.9
 # absent, because the difference is semantic. The list errs toward generic
 # words: wrongly dropping one costs a missed signal on that word alone, while
 # wrongly keeping one can block a supported topic.
-_GENERIC_TOPIC_WORDS = frozenset("""
+def _stem_word(token: str) -> str:
+    """Strip a plural "s". Crude, but applied to both sides of every
+    comparison, so what matters is only that it is applied consistently -- and
+    that includes the generic word list below, which it previously was not.
+    """
+    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
+        return token[:-1]
+    return token
+
+
+# Stemmed at construction. Storing these unstemmed was a real bug: "quantities"
+# stems to "quantitie", never matched the list, survived as a decisive topic
+# word, and because the corpus does not contain it either, the guard graded
+# "Calculation of extended prices for quantities" as blocking -- putting the
+# arithmetic the brief asks for, and the calculator is attached for, on the
+# agent's refuse list.
+_GENERIC_TOPIC_WORDS = frozenset(_stem_word(w) for w in """
 detail details information info question questions query queries
 procedure procedures process processes step steps method methods
 apply application applying request requests requesting handling handle
@@ -136,22 +152,16 @@ def build_requirements(
 
 
 def _stems(text: str) -> set[str]:
-    """Content words with a plural "s" removed.
+    """Content words, stemmed.
 
     Applied to the corpus and the topic alike, so it does not matter whether
     the rule is linguistically right -- only that both sides are treated the
     same way. Without it, "prices" and "price" are different tokens, and
-    weighting by rarity then turns that mismatch into strong evidence of a
-    gap: "Part prices and suppliers from the catalogue" scored 14% against the
-    very catalogue that answers it, because the corpus says `unit_price_usd`
-    and `supplier` in the singular.
+    "Part prices and suppliers from the catalogue" scored 14% against the very
+    catalogue that answers it, because the corpus says `unit_price_usd` and
+    `supplier` in the singular.
     """
-    out = set()
-    for token in norm_tokens(text):
-        if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
-            token = token[:-1]
-        out.add(token)
-    return out
+    return {_stem_word(t) for t in norm_tokens(text)}
 
 
 def _topic_coverage(
