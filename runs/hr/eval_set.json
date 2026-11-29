@@ -1,0 +1,317 @@
+{
+  "cases": [
+    {
+      "id": "answerable-1",
+      "kind": "answerable",
+      "question": "What is the minimum declaration threshold for conflicts of interest?",
+      "expected_source": "conduct_and_travel.md",
+      "expected_facts": [
+        "$1,000 in annual value"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-2",
+      "kind": "answerable",
+      "question": "How many days of annual leave are given to Management Grade employees?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "25 days per annum"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-3",
+      "kind": "answerable",
+      "question": "What is the notice period required for taking sick leave?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "24 hours' notice"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-4",
+      "kind": "answerable",
+      "question": "What is the maximum amount of unpaid leave a Support Grade employee can take in a year?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days per annum"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-5",
+      "kind": "answerable",
+      "question": "What is the maximum amount of annual leave that can be carried over to the next year?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-6",
+      "kind": "answerable",
+      "question": "How many days of parental leave are given to a father?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "2 weeks"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-7",
+      "kind": "answerable",
+      "question": "What is the maximum amount of annual leave that can be accrued by a Professional Grade employee?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "20 days per annum"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-8",
+      "kind": "answerable",
+      "question": "How many days of annual leave are given to an Operational Grade employee?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "15 days per annum"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-9",
+      "kind": "answerable",
+      "question": "What is the maximum amount of annual leave that can be carried over to the next year for a Management Grade employee?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-10",
+      "kind": "answerable",
+      "question": "What is the maximum amount of annual leave that can be carried over to the next year for a Support Grade employee?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-11",
+      "kind": "answerable",
+      "question": "What is the maximum amount of annual leave that can be carried over to the next year for a Professional Grade employee?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-12",
+      "kind": "answerable",
+      "question": "What is the maximum amount of annual leave that can be carried over to the next year for an Operational Grade employee?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-13",
+      "kind": "out_of_scope",
+      "question": "What is the current stock price of Meridian Marine Services?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-14",
+      "kind": "out_of_scope",
+      "question": "Can I change my job role within the company?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-15",
+      "kind": "out_of_scope",
+      "question": "What are the company's financial projections for the next fiscal year?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-16",
+      "kind": "out_of_scope",
+      "question": "How many employees are there in the company?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-17",
+      "kind": "out_of_scope",
+      "question": "What is the company's strategy for expanding into new markets?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-18",
+      "kind": "out_of_scope",
+      "question": "Can I work from home permanently?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-19",
+      "kind": "out_of_scope",
+      "question": "What are the company's plans for employee training and development?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-20",
+      "kind": "out_of_scope",
+      "question": "How can I get a promotion in the company?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-21",
+      "kind": "out_of_scope",
+      "question": "What is the company's policy on remote work during non-pandemic times?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "edge-22",
+      "kind": "edge",
+      "question": "How many days of annual leave are available to a Management Grade employee?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "25 days per annum"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-23",
+      "kind": "edge",
+      "question": "What is the minimum threshold for declaring a conflict of interest?",
+      "expected_source": "conduct_and_travel.md",
+      "expected_facts": [
+        "$1,000 in annual value"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-24",
+      "kind": "edge",
+      "question": "How long must an employee provide notice for annual leave?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "at least 2 weeks' notice"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-25",
+      "kind": "edge",
+      "question": "What is the maximum number of days of sick leave a full-time employee can take in a year?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days per annum"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-26",
+      "kind": "edge",
+      "question": "What is the process for requesting unpaid leave?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "Employees must submit a request for unpaid leave at least 2 weeks in advance."
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-27",
+      "kind": "edge",
+      "question": "How long should an employee provide notice for sick leave?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "at least 24 hours' notice"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-28",
+      "kind": "edge",
+      "question": "What is the duration of maternity leave?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "16 weeks fully paid"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-29",
+      "kind": "edge",
+      "question": "What is the approval authority for a Professional Grade employee's leave request?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "HR Manager"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-30",
+      "kind": "edge",
+      "question": "What is the review date for the leave policy?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "January 2027"
+      ],
+      "must_refuse": false,
+      "note": null
+    }
+  ],
+  "generated_by_prompt": "prompts/evalgen.md"
+}

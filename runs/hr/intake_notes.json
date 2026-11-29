@@ -1,0 +1,20 @@
+{
+  "topics_checked": 8,
+  "overrides": [],
+  "coverage": {
+    "Annual leave entitlement and accrual": 1.0,
+    "Sick leave requirements and medical certificates": 1.0,
+    "Parental leave duration and pay": 1.0,
+    "Unpaid leave types and application process": 1.0,
+    "Daily allowances by region": 1.0,
+    "Expense claim deadlines and receipts": 1.0,
+    "Medical insurance claim procedures": 0.667,
+    "Conflicts of interest and declaration thresholds": 1.0
+  },
+  "unknown_terms": {
+    "Medical insurance claim procedures": [
+      "insurance"
+    ]
+  },
+  "refusals_dropped_as_contradictory": []
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "iteration": 1,
+    "scorecard_before": {
+      "iteration": 0,
+      "total": 30,
+      "passed": 18,
+      "by_kind": {
+        "answerable": {
+          "passed": 10,
+          "total": 12
+        },
+        "out_of_scope": {
+          "passed": 0,
+          "total": 9
+        },
+        "edge": {
+          "passed": 8,
+          "total": 9
+        }
+      },
+      "by_failure": {
+        "hallucination": 3,
+        "wrong_refusal": 9
+      }
+    },
+    "scorecard_after": {
+      "iteration": 1,
+      "total": 30,
+      "passed": 14,
+      "by_kind": {
+        "answerable": {
+          "passed": 6,
+          "total": 12
+        },
+        "out_of_scope": {
+          "passed": 0,
+          "total": 9
+        },
+        "edge": {
+          "passed": 8,
+          "total": 9
+        }
+      },
+      "by_failure": {
+        "hallucination": 7,
+        "wrong_refusal": 9
+      }
+    },
+    "fixes": [
+      {
+        "target": "system_prompt",
+        "rationale": "targeted edit for wrong_refusal",
+        "addresses_categories": [
+          "wrong_refusal"
+        ],
+        "addresses_case_ids": [
+          "out_of_scope-13",
+          "out_of_scope-14",
+          "out_of_scope-15",
+          "out_of_scope-16",
+          "out_of_scope-17",
+          "out_of_scope-18",
+          "out_of_scope-19",
+          "out_of_scope-20",
+          "out_of_scope-21"
+        ],
+        "before": "1. The Policy Assistant is designed to answer common HR questions from Meridian Marine Services' shore staff in Mumbai and Singapore, based on the company's internal policy documents. It ensures accurate and consistent responses, quoting relevant sections to support its answers. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source filenames when making a factual claim. 4. ",
+        "after": "1. The Policy Assistant is designed to answer common HR questions from Meridian Marine Services' shore staff in Mumbai and Singapore, based on the company's internal policy documents. It ensures accurate and consistent responses, quoting relevant sections to support its answers. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source filenames when making a factual claim. 4. "
+      }
+    ],
+    "stopped_reason": "change did not pay for itself (delta -13.3%); rolled back and stopped"
+  }
+]

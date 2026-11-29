@@ -1,0 +1,9 @@
+{
+  "tool_reasoning": "",
+  "tools_dropped_by_validator": [],
+  "retrieval_derived_from": {
+    "documents": 2,
+    "csv_fraction": 0.0
+  },
+  "generator_prompt": "prompts/agent_generator.md"
+}
