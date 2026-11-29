@@ -138,56 +138,60 @@ Both runs are committed in full under `runs/`. Local `qwen2.5:7b`, unattended.
 | | HR policy desk | Spares purchasing desk |
 |---|---|---|
 | corpus | 2 prose documents, 1,253 words | 2 prose documents + 24-row CSV, 1,864 words |
-| eval set | 34 cases (17 / 9 / 8) | 33 cases (16 / 9 / 8) |
-| baseline | 29/34 (85%) | 28/33 (85%) |
-| **final** | **31/34 (91%)** | **28/33 (85%)** |
-| answerable | 16/17 (94%) | 14/16 (88%) |
-| out of scope | 8/9 (89%) | 7/9 (78%) |
-| edge | 7/8 (88%) | 7/8 (88%) |
+| eval set | 34 cases (17 / 9 / 8) | 25 cases (8 / 9 / 8) |
+| baseline | 29/34 (85%) | 22/25 (88%) |
+| **final** | **31/34 (91%)** | **23/25 (92%)** |
+| answerable | 16/17 (94%) | 7/8 (88%) |
+| out of scope | 8/9 (89%) | 8/9 (89%) |
+| edge | 7/8 (88%) | 8/8 (100%) |
 | tools attached | none | `csv_lookup`, `calculator` |
-| tools invoked | none | `csv_lookup` on 12/33 cases, `calculator` on 0 |
+| tools invoked | none | `csv_lookup` 13/25, `calculator` 0/25 |
 | groundability flags | 1 blocking | 1 blocking |
-| model calls | 187 | 189 |
-| JSON repairs | 0 | 0 |
-| wall clock | 27 min | 21 min |
+| model calls | 187 | 209 |
+| JSON repairs | 0 | 1 |
+| wall clock | 27 min | 24 min |
 
-**The loop shows both halves of its behaviour on HR.** Iteration 1 gained six
-points and was kept; iteration 2 lost 5.9 and was rolled back, which stopped
-the run. The shipped definition is the best one found, not the last one tried.
-On spares the first iteration lost 9.1 points and was reverted immediately, so
-the agent that ships is the baseline one.
+**Both runs show both halves of the loop.** HR gained six points on iteration 1
+and kept it, then lost 5.9 on iteration 2 and rolled back. Spares gained four
+and kept it, then lost four and rolled back. In both cases the shipped
+definition is the best one found, not the last one tried, and the rollback is
+what stopped the run.
 
-**Each brief's planted gap was caught, and only that gap.** HR flagged
-"Medical insurance claim procedures" — *the documents never use 'insurance'*.
-Spares flagged "Customs clearance and import duties for parts shipped into
-India" at 14% coverage. Both became refusal rules, so the agents decline those
-topics instead of answering from the model's priors.
+**Each brief's planted gap was caught, and only that gap.** HR flagged "Medical
+insurance claim procedures" — *the documents never use 'insurance'*. Spares
+flagged the customs and import-duty topic at 14% coverage — *never uses
+'clearance', 'customs', 'duties'*. Both became refusal rules.
 
 **No tools on HR is the right answer, not a missing feature.** The registry
 offered it a weather tool and it declined; the spec names that exact case as a
 factory defect.
 
+### Three things to hold against these numbers
+
 **The calculator was attached to spares and never invoked.** The report says so
-and calls it a defect rather than reporting it neutrally. The brief explicitly
-asks the agent to work out an extended price for a quantity, so either the
-eval generator never wrote a case that needed arithmetic, or the planner never
-reached for it. That is an unresolved finding against the generated agent, and
-it is in the report because the alternative — attaching tools and never
-checking whether they run — is how a factory looks better than it is.
+and calls it a defect. The agent *can* do the arithmetic — asked directly it
+returns $4,950.00 for twelve of RX-240 — but this eval set contained no case
+that needed it. So the finding is against the eval generator, not the agent,
+and it is unresolved. It is in the report because attaching tools and never
+checking whether they run is how a factory looks better than it is.
 
-### The score has error bars
+**The spares answerable rate rests on eight cases.** The generator over-asks
+and then discards anything uncheckable or duplicated, and on this run that left
+8 answerable cases out of a requested 18. Earlier spares runs kept 13 and 16.
+Seven of eight is 88%, but it is 88% of a thin sample, and a single case moves
+it by twelve points.
 
-Four full runs of the *same* brief over the *same* corpus with the *same* code
-produced baselines of 52%, 60%, 85% and 85%. Two of those were under a scoring
-bug, but even the healthy pair differ, and the reason matters: the eval set is
-regenerated every run, so each score is measured against a different exam of
-30-34 model-written cases. A three-point difference between two runs is noise.
+**The score has error bars.** Five full runs of the *same* brief over the
+*same* corpus with the *same* code produced baselines of 52%, 60%, 85%, 88% and
+93%. Two of those were under a scoring bug, but the healthy ones still differ,
+and the reason matters: the eval set is regenerated every run, so each score is
+measured against a different exam of 25–34 model-written cases. A few points
+between runs is noise, not improvement.
 
 So the honest reading of 91% is not "this agent is 91% correct". It is "on one
 34-case exam written by the same small model that answers it, 31 passed, and
-here is every failure". The report's own "How much to trust this score"
-section says the same thing from inside each run.
-
+here is every failure". Each report's own "How much to trust this score"
+section says the same thing from inside the run.
 
 ---
 
