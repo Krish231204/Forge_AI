@@ -57,3 +57,49 @@ def test_every_tool_declares_when_not_to_use(reg):
     """A small model given only positive descriptions attaches everything."""
     for name, tool in reg.items():
         assert tool.when_not_to_use.strip(), f"{name} has no when_not_to_use"
+
+
+class TestCsvColumnHandling:
+    """A tool that fails silently is worse than one that errors.
+
+    The planner asked csv_lookup for `column="Part Number"` against a header
+    of `part_number`. Every row scored an empty haystack, the tool reported
+    "no rows matching 'RX-240'", and the agent — told that tool results are
+    authoritative — informed the user that a part sitting in the catalogue
+    does not exist. Two separate defects: the model was never told the real
+    column names, and an unknown column was indistinguishable from an absent
+    row.
+    """
+
+    def test_model_is_told_the_real_column_names(self, reg):
+        """It cannot use a column name it has never been shown."""
+        desc = reg["csv_lookup"].description
+        assert "part_number" in desc and "unit_price_usd" in desc
+
+    def test_human_style_column_name_is_normalised(self, reg):
+        """Regression: the exact argument the planner produced."""
+        out = reg["csv_lookup"].fn(query="RX-240", column="Part Number")
+        assert "Fuel injector nozzle" in out and "412.5" in out
+
+    def test_exact_column_name_works(self, reg):
+        assert "412.5" in reg["csv_lookup"].fn(query="RX-240", column="part_number")
+
+    def test_unknown_column_errors_and_names_the_alternatives(self, reg):
+        out = reg["csv_lookup"].fn(query="RX-240", column="sku_code")
+        assert "error" in out.lower()
+        assert "part_number" in out, "the error must say which columns exist"
+
+    def test_a_genuine_miss_is_distinguishable_from_a_failure(self, reg):
+        """The agent has to be able to tell "not in the catalogue" from
+        "the tool call was malformed"."""
+        miss = reg["csv_lookup"].fn(query="ZZ-999")
+        assert "no rows" in miss.lower()
+        assert "error" not in miss.lower()
+
+
+def test_a_failed_tool_call_is_not_authoritative_absence():
+    """The runtime must tell the agent not to conclude non-existence from an
+    empty tool result, which is how the RX-240 answer went wrong."""
+    from pathlib import Path as _P
+    text = (_P(__file__).resolve().parent.parent / "forge/runner.py").read_text()
+    assert "not evidence the information is absent" in text

@@ -98,12 +98,32 @@ def make_csv_lookup(csv_paths: list[Path]) -> Callable[..., str]:
             return "csv_lookup error: no CSV files in this document set"
         needle = query.strip().lower()
         out: list[str] = []
+        known = csv_columns(csv_paths)
+        wanted = (column or "").strip()
+
+        # A column the file does not have must not read as "nothing matched".
+        # The model asked for `column="Part Number"` against a header of
+        # `part_number`, every row scored an empty haystack, and the tool
+        # reported "no rows matching 'RX-240'" for a part sitting in the
+        # catalogue. The agent then preferred that over the correct retrieved
+        # text and told the user the part does not exist.
+        if wanted:
+            every = {c for cols in known.values() for c in cols}
+            if wanted not in every:
+                match = next((c for c in every if c.lower() == wanted.lower()
+                              or c.lower() == wanted.lower().replace(" ", "_")), None)
+                if match:
+                    wanted = match
+                else:
+                    return (f"csv_lookup error: no column {column!r}. "
+                            f"Available columns: {sorted(every)}")
+
         for path in csv_paths:
             try:
                 raw = path.read_bytes().decode("utf-8", errors="replace")
                 for row in csv.DictReader(io.StringIO(raw)):
                     haystack = (
-                        str(row.get(column, "")) if column else " ".join(map(str, row.values()))
+                        str(row.get(wanted, "")) if wanted else " ".join(map(str, row.values()))
                     )
                     if needle in haystack.lower():
                         out.append(f"[{path.name}] " + "; ".join(f"{k}: {v}" for k, v in row.items() if v))
@@ -111,9 +131,26 @@ def make_csv_lookup(csv_paths: list[Path]) -> Callable[..., str]:
                             return "\n".join(out)
             except Exception as exc:
                 out.append(f"[{path.name}] read error: {exc}")
-        return "\n".join(out) if out else f"no rows matching {query!r}"
+        if out:
+            return "\n".join(out)
+        where = f" in column {wanted!r}" if wanted else ""
+        return f"no rows matching {query!r}{where}"
 
     return csv_lookup
+
+
+def csv_columns(csv_paths: list[Path]) -> dict[str, list[str]]:
+    """Header row of each CSV, so the model is told the real column names
+    instead of guessing them."""
+    out: dict[str, list[str]] = {}
+    for path in csv_paths:
+        try:
+            raw = path.read_bytes().decode("utf-8", errors="replace")
+            reader = csv.DictReader(io.StringIO(raw))
+            out[path.name] = list(reader.fieldnames or [])
+        except Exception:
+            out[path.name] = []
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -176,8 +213,9 @@ def build_registry(doc_folder: Path | None = None) -> dict[str, Tool]:
             name="csv_lookup",
             description=(
                 "Search rows of the CSV files in this document set by substring, "
-                f"optionally within one column. Available CSVs: "
-                f"{[p.name for p in csv_paths] or 'none in this document set'}. "
+                f"optionally within one column. Available CSVs and their exact "
+                f"column names: {csv_columns(csv_paths) or 'none in this document set'}. "
+                "Use a column name exactly as listed. "
                 "Use for catalogue, inventory or price-list lookups."
             ),
             when_not_to_use=(

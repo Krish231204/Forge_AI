@@ -192,8 +192,12 @@ class AgentRuntime:
 
         if tool_text:
             parts.append(
-                "A tool result above is authoritative for that value; prefer it "
-                "over any figure you would compute yourself."
+                "A tool result above is authoritative for the values it returns; "
+                "prefer it over any figure you would compute yourself. But if a "
+                "tool reports an error or finds nothing, that is a failure of the "
+                "tool, not evidence the information is absent -- fall back to the "
+                "retrieved context and never tell the user something does not "
+                "exist because a tool call came back empty."
             )
 
         text = self.llm.text(self.definition.system_prompt, "\n\n".join(parts))
