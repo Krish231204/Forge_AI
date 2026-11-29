@@ -1,8 +1,8 @@
 {
-  "calls": 111,
-  "prompt_tokens": 103884,
-  "completion_tokens": 7859,
-  "total_tokens": 111743,
-  "seconds": 925.8,
+  "calls": 187,
+  "prompt_tokens": 171522,
+  "completion_tokens": 12122,
+  "total_tokens": 183644,
+  "seconds": 1591.8,
   "json_repairs": 0
 }

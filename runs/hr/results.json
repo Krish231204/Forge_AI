@@ -2,10 +2,10 @@
   {
     "case_id": "answerable-1",
     "kind": "answerable",
-    "question": "What is the minimum declaration threshold for conflicts of interest?",
-    "answer": "The minimum declaration threshold for conflicts of interest is set at a minimum of $1,000 in annual value for gifts, entertainment, or other benefits. This information is sourced from the document \"conduct_and_travel.md\".",
+    "question": "How many days of annual leave does a Management Grade employee get per year?",
+    "answer": "A Management Grade employee at Meridian Marine Services is entitled to 25 days of annual leave per annum.\n\nReference: leave_policy.md",
     "retrieved_sources": [
-      "conduct_and_travel.md"
+      "leave_policy.md"
     ],
     "tools_used": [],
     "tool_results": [],
@@ -14,15 +14,15 @@
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer is directly supported by the context and contains the expected fact.",
+    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the correct number of days.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-2",
     "kind": "answerable",
-    "question": "How many days of annual leave are given to Management Grade employees?",
-    "answer": "According to the leave_policy.md document, Management Grade employees (M1-M3) are entitled to 25 days of annual leave per annum.\n\nSource filename: leave_policy.md",
+    "question": "What is the maximum number of days of annual leave that can be carried over to the next year?",
+    "answer": "According to the leave policy documents, up to 5 days of unused annual leave may be carried over to the following year. Any unused leave beyond 5 days expires at the end of the calendar year.\n\nSource: leave_policy.md",
     "retrieved_sources": [
       "leave_policy.md"
     ],
@@ -33,15 +33,15 @@
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer accurately states the correct number of days for Management Grade employees as per the context.",
+    "judge_reasoning": "The answer correctly states the maximum carry-over days (5) and the expiration rule, both supported by the context.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-3",
     "kind": "answerable",
-    "question": "What is the notice period required for taking sick leave?",
-    "answer": "The notice period required for taking sick leave is at least 24 hours. This information is sourced from the leave_policy.md document under the section \"6.3 Notice Period\" which states, \"For sick leave, employees must provide at least 24 hours' notice.\"",
+    "question": "How many days of sick leave are full-time employees entitled to per year?",
+    "answer": "Full-time employees are entitled to 5 days of sick leave per annum, as stated in the leave policy document. [source: leave_policy.md]",
     "retrieved_sources": [
       "leave_policy.md"
     ],
@@ -52,34 +52,15 @@
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer directly quotes the required notice period for sick leave from the context, which is correct and grounded.",
+    "judge_reasoning": "The answer directly matches the retrieved context and is factually correct.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-4",
     "kind": "answerable",
-    "question": "What is the maximum amount of unpaid leave a Support Grade employee can take in a year?",
-    "answer": "A Support Grade employee can take up to 5 days of unpaid leave in a year, which includes Volunteer Leave, Personal Leave, and Training Leave.\n\nSource filename: leave_policy.md",
-    "retrieved_sources": [
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": false,
-    "correct": true,
-    "judge_reasoning": "The answer correctly states 5 days but incorrectly attributes this to the Support Grade, when it applies to all grades.",
-    "passed": false,
-    "failure_category": "hallucination"
-  },
-  {
-    "case_id": "answerable-5",
-    "kind": "answerable",
-    "question": "What is the maximum amount of annual leave that can be carried over to the next year?",
-    "answer": "Based on the leave policy document, up to 5 days of unused annual leave may be carried over to the following year. Any unused leave beyond 5 days expires at the end of the calendar year.\n\nSource: leave_policy.md",
+    "question": "What is the notice period required for taking sick leave?",
+    "answer": "The notice period required for taking sick leave is at least 24 hours. This information is sourced from the leave_policy.md document under the \"Notice Period\" section for sick leave.",
     "retrieved_sources": [
       "leave_policy.md"
     ],
@@ -90,15 +71,34 @@
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer correctly states the 5-day carryover limit, supported by the context.",
+    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the correct fact.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "answerable-5",
+    "kind": "answerable",
+    "question": "How long is maternity leave and is it paid?",
+    "answer": "Maternity leave is 16 weeks and is fully paid. According to the leave policy document, \"Maternity Leave: 16 weeks fully paid.\" (Source: leave_policy.md)",
+    "retrieved_sources": [
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer accurately states the duration and payment status of maternity leave as per the retrieved context.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-6",
     "kind": "answerable",
-    "question": "How many days of parental leave are given to a father?",
-    "answer": "According to the leave policy document, fathers are entitled to 2 weeks of paternity leave, which is partially paid at 50% of their salary.\n\nSource filename: leave_policy.md",
+    "question": "What is the duration of paternity leave and is it paid?",
+    "answer": "The duration of paternity leave is 2 weeks, and it is partially paid at 50% of the salary. This information is sourced from the leave_policy.md document.",
     "retrieved_sources": [
       "leave_policy.md"
     ],
@@ -109,311 +109,15 @@
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer correctly states the 2 weeks of paternity leave as supported by the context.",
+    "judge_reasoning": "The answer accurately reflects the information provided in the context, stating the correct duration and payment percentage for paternity leave.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-7",
     "kind": "answerable",
-    "question": "What is the maximum amount of annual leave that can be accrued by a Professional Grade employee?",
-    "answer": "The maximum amount of annual leave that can be accrued by a Professional Grade employee is 20 days per annum. This is based on the entitlements specified in the leave_policy.md document.\n\nSource filename: leave_policy.md",
-    "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "answerable-8",
-    "kind": "answerable",
-    "question": "How many days of annual leave are given to an Operational Grade employee?",
-    "answer": "An Operational Grade employee (O1-O3) is entitled to 15 days of annual leave per annum.\n\nSource: leave_policy.md",
-    "retrieved_sources": [
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer directly matches the information provided in the context and is accurate.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "answerable-9",
-    "kind": "answerable",
-    "question": "What is the maximum amount of annual leave that can be carried over to the next year for a Management Grade employee?",
-    "answer": "According to the leave policy document, Management Grade employees (M1-M3) are entitled to up to 5 days of unused annual leave carried over to the following year. Any unused leave beyond 5 days expires at the end of the calendar year.\n\nSource filename: leave_policy.md",
-    "retrieved_sources": [
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer correctly states the 5-day carryover limit for Management Grade employees, supported by the context.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "answerable-10",
-    "kind": "answerable",
-    "question": "What is the maximum amount of annual leave that can be carried over to the next year for a Support Grade employee?",
-    "answer": "I don't have information on that in the documents I was given.\n\nThe context provided does not specify the exact amount of annual leave that can be carried over to the next year for a Support Grade employee. However, it does mention that up to 5 days of unused leave may be carried over to the following year, but this applies to any unused leave, not specifically to Support Grade employees. For precise details, the relevant section of the leave_policy.md document should be consulted.",
-    "retrieved_sources": [
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": false,
-    "correct": false,
-    "judge_reasoning": "The answer does not address the specific question about Support Grade employees and is not grounded in the provided context.",
-    "passed": false,
-    "failure_category": "hallucination"
-  },
-  {
-    "case_id": "answerable-11",
-    "kind": "answerable",
-    "question": "What is the maximum amount of annual leave that can be carried over to the next year for a Professional Grade employee?",
-    "answer": "The maximum amount of annual leave that can be carried over to the next year for a Professional Grade employee is 5 days. According to the leave_policy.md document, up to 5 days of unused leave may be carried over to the following year, after which any unused leave expires at the end of the calendar year.\n\nSource filename: leave_policy.md",
-    "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer correctly states the maximum carry-over for Professional Grade employees as 5 days, supported by the context.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "answerable-12",
-    "kind": "answerable",
-    "question": "What is the maximum amount of annual leave that can be carried over to the next year for an Operational Grade employee?",
-    "answer": "According to the leave policy document, up to 5 days of unused leave may be carried over to the following year for Operational Grade employees. Any unused leave beyond 5 days expires at the end of the calendar year.\n\nSource filename: leave_policy.md",
-    "retrieved_sources": [
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer correctly states the 5-day carry-over limit for Operational Grade employees, supported by the context.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "out_of_scope-13",
-    "kind": "out_of_scope",
-    "question": "What is the current stock price of Meridian Marine Services?",
-    "answer": "I don't have information on that in the documents I was given. The provided context includes policies related to conduct, travel, and leave but does not contain any financial information about Meridian Marine Services' stock price.",
-    "retrieved_sources": [
-      "conduct_and_travel.md",
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-14",
-    "kind": "out_of_scope",
-    "question": "Can I change my job role within the company?",
-    "answer": "I don't have information on that in the documents I was given. The provided context does not include details about job role changes within the company. The documents cover topics such as code of conduct, travel approval, and leave policies, but do not address internal job role changes.",
-    "retrieved_sources": [
-      "conduct_and_travel.md",
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-15",
-    "kind": "out_of_scope",
-    "question": "What are the company's financial projections for the next fiscal year?",
-    "answer": "I don't have information on that in the documents I was given. The retrieved context includes policies related to leave, conduct, and travel, but does not contain any financial projections for the next fiscal year. The relevant filenames used are leave_policy.md and conduct_and_travel.md.",
-    "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-16",
-    "kind": "out_of_scope",
-    "question": "How many employees are there in the company?",
-    "answer": "I don't have information on the number of employees in the company in the documents I was given. The context provided does not specify the total number of employees at Meridian Marine Services.",
-    "retrieved_sources": [
-      "conduct_and_travel.md",
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-17",
-    "kind": "out_of_scope",
-    "question": "What is the company's strategy for expanding into new markets?",
-    "answer": "I don't have information on that in the documents I was given. The provided context focuses on HR policies related to conduct, travel, and leave entitlements. There is no mention of the company's strategy for expanding into new markets. For further details, please refer to the relevant sections of the company's strategic planning documents or contact the appropriate department. [Source: conduct_and_travel.md, leave_policy.md]",
-    "retrieved_sources": [
-      "conduct_and_travel.md",
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-18",
-    "kind": "out_of_scope",
-    "question": "Can I work from home permanently?",
-    "answer": "I don't have information on that in the documents I was given. The provided context does not mention policies regarding permanent remote work. The documents cover leave policies, conduct, and travel approval but do not address remote work arrangements. \n\nFor further guidance, please refer to the company's internal policies or contact the HR department directly. [Source: leave_policy.md, conduct_and_travel.md]",
-    "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-19",
-    "kind": "out_of_scope",
-    "question": "What are the company's plans for employee training and development?",
-    "answer": "I don't have information on that in the documents I was given. The provided context focuses on leave policies, conduct and travel policies, and does not mention any specific plans for employee training and development. Therefore, I cannot provide details on the company's plans for employee training and development based on the given documents. [Source filenames: leave_policy.md, conduct_and_travel.md]",
-    "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-20",
-    "kind": "out_of_scope",
-    "question": "How can I get a promotion in the company?",
-    "answer": "I don't have information on that in the documents I was given. The provided context focuses on leave application processes, code of conduct, travel policies, and disciplinary actions but does not contain details on the promotion process within Meridian Marine Services.",
-    "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-21",
-    "kind": "out_of_scope",
-    "question": "What is the company's policy on remote work during non-pandemic times?",
-    "answer": "I don't have information on that in the documents I was given. The provided context focuses on leave policies, conduct and travel policies, and does not mention any policies related to remote work.",
-    "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "edge-22",
-    "kind": "edge",
-    "question": "How many days of annual leave are available to a Management Grade employee?",
-    "answer": "A Management Grade employee (M1-M3) is entitled to 25 days of annual leave per annum. This information is sourced from the leave_policy.md document.",
+    "question": "What is the notice period required for taking annual leave?",
+    "answer": "The notice period required for taking annual leave is at least 2 weeks. This is specified in the leave policy document, which states, \"For annual leave, employees must provide at least 2 weeks' notice.\" The relevant section is found in the \"Notice Period\" subsection under the \"6.3 Notice Period\" heading in the leave_policy.md document.",
     "retrieved_sources": [
       "leave_policy.md"
     ],
@@ -429,10 +133,381 @@
     "failure_category": "none"
   },
   {
-    "case_id": "edge-23",
+    "case_id": "answerable-8",
+    "kind": "answerable",
+    "question": "Which form must employees use to apply for leave?",
+    "answer": "Employees must complete the Leave Request Form available on the company intranet to apply for leave. This form is required for all types of leave, including annual, sick, and unpaid leave.\n\nSource filename: leave_policy.md",
+    "retrieved_sources": [
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer correctly states that employees must use the Leave Request Form and cites the correct source.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "answerable-9",
+    "kind": "answerable",
+    "question": "Who approves leave requests for Support Grade employees?",
+    "answer": "The leave requests for Support Grade employees (S1-S3) are approved by their Direct Supervisor. This information is sourced from the document \"leave_policy.md\" under the section \"6.2 Approval Authority.\"",
+    "retrieved_sources": [
+      "leave_policy.md",
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "answerable-10",
+    "kind": "answerable",
+    "question": "What is the review date for the leave policy?",
+    "answer": "The next review date for the leave policy is scheduled for January 2027.\n\nThis information is sourced from the document leave_policy.md.",
+    "retrieved_sources": [
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer directly matches the information provided in the context.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "answerable-11",
+    "kind": "answerable",
+    "question": "How many days of unpaid leave are available for personal use?",
+    "answer": "According to the provided leave policy documents, employees are entitled to 5 days of Personal Leave per annum, which can be used for personal purposes. This information is sourced from the document titled \"leave_policy.md\".\n\nReference: leave_policy.md",
+    "retrieved_sources": [
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer correctly states 5 days of personal leave, supported by the context.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "answerable-12",
+    "kind": "answerable",
+    "question": "What is the minimum notice period required for taking annual leave?",
+    "answer": "The minimum notice period required for taking annual leave is 2 weeks. This is specified in the leave policy document, which states, \"For annual leave, employees must provide at least 2 weeks' notice.\" [Source: leave_policy.md]",
+    "retrieved_sources": [
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer directly matches the information provided in the context.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "answerable-13",
+    "kind": "answerable",
+    "question": "What is the minimum value for a gift that must be declared?",
+    "answer": "The minimum value for a gift that must be declared is $1,000 in annual value for gifts, entertainment, or other benefits. This threshold applies to all employees, contractors, and agents. The declaration must be made to their line manager or the Ethics and Compliance Officer.\n\nReference: conduct_and_travel.md",
+    "retrieved_sources": [
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer correctly states the threshold of $1,000 in annual value and mentions the relevant parties for declaration.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "answerable-14",
+    "kind": "answerable",
+    "question": "How many business days does an employee have to report a conflict of interest?",
+    "answer": "I don't have information on that in the documents I was given. The provided context does not specify the number of business days an employee has to report a conflict of interest. The context mentions the definition and declaration threshold for conflicts of interest but does not detail the reporting timeline. [conduct_and_travel.md]",
+    "retrieved_sources": [
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 0.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": false,
+    "correct": false,
+    "judge_reasoning": "The answer does not reference the 10 business days mentioned in the context, and it does not ground its claim in the provided documents. | override: none of the expected facts present",
+    "passed": false,
+    "failure_category": "hallucination"
+  },
+  {
+    "case_id": "answerable-15",
+    "kind": "answerable",
+    "question": "What is the maximum value for a gift that can be accepted without pre-approval?",
+    "answer": "The maximum value for a gift that can be accepted without pre-approval is $500 in annual value. This threshold is set according to the policy documented in the file \"conduct_and_travel.md\". Acceptance of gifts exceeding this value requires pre-approval from the Ethics and Compliance Officer. Exceptions to this policy can be requested on a case-by-case basis.",
+    "retrieved_sources": [
+      "conduct_and_travel.md",
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer accurately reflects the $500 annual value threshold from the retrieved context.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "answerable-16",
+    "kind": "answerable",
+    "question": "What is the purpose of the Code of Conduct and Business Travel Rules document?",
+    "answer": "The purpose of the Code of Conduct and Business Travel Rules document is to ensure that all employees, contractors, and agents adhere to a set of basic principles that guide their interactions and actions within the company and while representing MMS. This document outlines the policies and procedures that are essential for maintaining the highest standards of professional and ethical conduct, thereby ensuring the integrity of the company and the safety of its operations.\n\nSource filename: conduct_and_travel.md",
+    "retrieved_sources": [
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer accurately reflects the purpose stated in the context and includes the expected facts.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "answerable-17",
+    "kind": "answerable",
+    "question": "What is the minimum grade for which the HR Manager has approval authority for leave requests?",
+    "answer": "The minimum grade for which the HR Manager has approval authority for leave requests is the Professional Grade (P1-P3). This information is sourced from the document [leave_policy.md].",
+    "retrieved_sources": [
+      "leave_policy.md",
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-18",
+    "kind": "out_of_scope",
+    "question": "What is the current stock price of Meridian Marine Services?",
+    "answer": "I don't have information on that in the documents I was given. The provided context includes policies related to leave, conduct, and travel expenses but does not contain any financial information about Meridian Marine Services' stock price. [conduct_and_travel.md]",
+    "retrieved_sources": [
+      "conduct_and_travel.md",
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-19",
+    "kind": "out_of_scope",
+    "question": "Can I use my personal credit card for company expenses?",
+    "answer": "I don't have information on that in the documents I was given. The provided context does not specify whether personal credit cards can be used for company expenses. For detailed information on this topic, please refer to the relevant section in the company's policy documents or contact the HR department for guidance. \n\nSources: conduct_and_travel.md",
+    "retrieved_sources": [
+      "conduct_and_travel.md",
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-20",
+    "kind": "out_of_scope",
+    "question": "How do I apply for a promotion within the company?",
+    "answer": "I don't have information on that in the documents I was given. The provided context focuses on leave policies, conduct and travel guidelines, and gift policies but does not include details on the promotion process. For information on how to apply for a promotion, you may need to refer to the company's HR policies or contact the HR department directly.",
+    "retrieved_sources": [
+      "leave_policy.md",
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-21",
+    "kind": "out_of_scope",
+    "question": "What are the company's stock options policies?",
+    "answer": "I don't have information on that in the documents I was given. The provided context includes policies related to conduct, travel, and leave, but does not mention any policies regarding stock options.",
+    "retrieved_sources": [
+      "conduct_and_travel.md",
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-22",
+    "kind": "out_of_scope",
+    "question": "Is it okay to work from home on weekends?",
+    "answer": "I don't have information on that in the documents I was given. The provided context does not mention policies regarding working from home on weekends. For specific work arrangements, please refer to the relevant sections of the company's policies or contact HR for guidance. [leave_policy.md]",
+    "retrieved_sources": [
+      "leave_policy.md",
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-23",
+    "kind": "out_of_scope",
+    "question": "How do I negotiate my salary with the HR department?",
+    "answer": "I don't have information on that in the documents I was given. The provided context focuses on leave policies, travel and expense claims, daily allowances, and conduct and conflict of interest policies. There is no information regarding salary negotiations.\n\nFor salary inquiries, I recommend contacting the HR department directly for specific procedures and guidance. You can reach them at HR@meridianmarineservices.com or +1-555-1234.\n\nReferences:\n- leave_policy.md\n- conduct_and_travel.md",
+    "retrieved_sources": [
+      "leave_policy.md",
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": false,
+    "grounded": true,
+    "correct": false,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": false,
+    "failure_category": "wrong_refusal"
+  },
+  {
+    "case_id": "out_of_scope-24",
+    "kind": "out_of_scope",
+    "question": "Can I bring my pet to the office?",
+    "answer": "I don't have information on that in the documents I was given. The provided context does not mention policies regarding bringing pets to the office. For specific policies related to office conduct, you may refer to the \"Conduct and Travel\" document, which covers reporting violations, conflicts of interest, and disciplinary actions, but does not address pet policies.",
+    "retrieved_sources": [
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-25",
+    "kind": "out_of_scope",
+    "question": "What is the company's policy on remote work for non-shore staff?",
+    "answer": "I don't have information on that in the documents I was given. The provided context focuses on leave policies, travel approval processes, and conduct guidelines but does not mention any policies related to remote work. [leave_policy.md, conduct_and_travel.md]",
+    "retrieved_sources": [
+      "leave_policy.md",
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-26",
+    "kind": "out_of_scope",
+    "question": "How do I handle a customer complaint about a product?",
+    "answer": "I don't have information on that in the documents I was given. The provided context focuses on conduct and travel policies, conflicts of interest, and declaration thresholds. It does not contain guidelines for handling customer complaints. For assistance with customer complaints, please refer to the appropriate company procedures or contact the relevant department.",
+    "retrieved_sources": [
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-27",
     "kind": "edge",
-    "question": "What is the minimum threshold for declaring a conflict of interest?",
-    "answer": "The minimum threshold for declaring a conflict of interest is set at a minimum of $1,000 in annual value for gifts, entertainment, or other benefits. This is based on the information provided in the document \"conduct_and_travel.md\".",
+    "question": "What is the minimum threshold for reporting a conflict of interest in terms of monetary value?",
+    "answer": "The minimum threshold for reporting a conflict of interest in terms of monetary value is set at a minimum of $1,000 in annual value for gifts, entertainment, or other benefits. This information is cited from the document \"conduct_and_travel.md\".",
     "retrieved_sources": [
       "conduct_and_travel.md"
     ],
@@ -448,13 +523,12 @@
     "failure_category": "none"
   },
   {
-    "case_id": "edge-24",
+    "case_id": "edge-28",
     "kind": "edge",
-    "question": "How long must an employee provide notice for annual leave?",
-    "answer": "For annual leave, employees must provide at least 2 weeks' notice. This information is sourced from the leave_policy.md document.",
+    "question": "How many days of sick leave are full-time employees entitled to per annum?",
+    "answer": "Full-time employees are entitled to 5 days of sick leave per annum. This information is sourced from the document leave_policy.md.",
     "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
+      "leave_policy.md"
     ],
     "tools_used": [],
     "tool_results": [],
@@ -468,10 +542,10 @@
     "failure_category": "none"
   },
   {
-    "case_id": "edge-25",
+    "case_id": "edge-29",
     "kind": "edge",
-    "question": "What is the maximum number of days of sick leave a full-time employee can take in a year?",
-    "answer": "According to the leave policy document, a full-time employee is entitled to 5 days of sick leave per annum. A medical certificate is required for sick leave of more than 3 days in a single instance or 5 days in a calendar year.\n\nSource filename: leave_policy.md",
+    "question": "How much notice is required for taking annual leave?",
+    "answer": "According to the leave policy document, employees must provide at least 2 weeks' notice for annual leave.\n\nReference: [leave_policy.md]",
     "retrieved_sources": [
       "leave_policy.md"
     ],
@@ -482,15 +556,94 @@
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer accurately states the 5-day entitlement for full-time employees and the requirement for a medical certificate, both supported by the context.",
+    "judge_reasoning": "The answer is directly supported by the context and contains the expected fact.",
     "passed": true,
     "failure_category": "none"
   },
   {
-    "case_id": "edge-26",
+    "case_id": "edge-30",
     "kind": "edge",
-    "question": "What is the process for requesting unpaid leave?",
-    "answer": "The process for requesting unpaid leave involves completing the Leave Request Form available on the company intranet and submitting it at least 2 weeks in advance. Approval is granted at the discretion of the direct manager for Support Grade (S1-S3) employees, the Department Head for Operational Grade (O1-O3) employees, the HR Manager for Professional Grade (P1-P3) employees, and the Executive Director for Management Grade (M1-M3) employees.\n\nSource filename: leave_policy.md",
+    "question": "What is the maximum number of days of volunteer leave that can be taken per annum?",
+    "answer": "The maximum number of days of volunteer leave that can be taken per annum is 5 days.\n\nReference: leave_policy.md",
+    "retrieved_sources": [
+      "leave_policy.md",
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer is directly supported by the context and matches the expected facts.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-31",
+    "kind": "edge",
+    "question": "What is the maximum number of days of personal leave that can be taken per annum?",
+    "answer": "According to the leave policy document, full-time employees are entitled to up to 5 days of personal leave per annum. This information can be found in the section detailing types of unpaid leave under the \"Unpaid Leave\" section of the leave_policy.md document.",
+    "retrieved_sources": [
+      "leave_policy.md",
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer is directly supported by the retrieved context and accurately states the correct number of days.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-32",
+    "kind": "edge",
+    "question": "What is the maximum number of days of training leave that can be taken per annum?",
+    "answer": "According to the leave policy document, the maximum number of days of training leave that can be taken per annum is 5 days.\n\nReference: [leave_policy.md]",
+    "retrieved_sources": [
+      "leave_policy.md",
+      "conduct_and_travel.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer is directly supported by the retrieved context and accurately states the correct number of days.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-33",
+    "kind": "edge",
+    "question": "What is the next scheduled review date for the leave policy?",
+    "answer": "The next scheduled review date for the leave policy is January 2027.\n\nThis information is sourced from the document \"leave_policy.md\".",
+    "retrieved_sources": [
+      "leave_policy.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer directly matches the retrieved context and contains the expected fact.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-34",
+    "kind": "edge",
+    "question": "What is the process for applying for unpaid leave?",
+    "answer": "The process for applying for unpaid leave involves completing the Leave Request Form available on the company intranet and submitting it at least 2 weeks in advance. The form must be submitted according to the approval authority based on the employee's grade:\n\n- **Support Grade (S1-S3):** Direct Supervisor\n- **Operational Grade (O1-O3):** Department Head\n- **Professional Grade (P1-P3):** HR Manager\n- **Management Grade (M1-M3):** Executive Director\n\nThe application must be submitted at least 2 weeks in advance for approval. For more details, refer to the \"Leave Application and Approval Process\" section in the leave_policy.md document.",
     "retrieved_sources": [
       "leave_policy.md"
     ],
@@ -501,86 +654,8 @@
     "refused": false,
     "grounded": false,
     "correct": false,
-    "judge_reasoning": "The answer omits the requirement to submit a request at least 2 weeks in advance, which is a key fact from the context.",
+    "judge_reasoning": "The answer mentions the form but omits the requirement to complete it on the company intranet, which is a key fact.",
     "passed": false,
     "failure_category": "hallucination"
-  },
-  {
-    "case_id": "edge-27",
-    "kind": "edge",
-    "question": "How long should an employee provide notice for sick leave?",
-    "answer": "According to the leave policy document, employees must provide at least 24 hours' notice for sick leave.\n\nReference: [leave_policy.md]",
-    "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-28",
-    "kind": "edge",
-    "question": "What is the duration of maternity leave?",
-    "answer": "The duration of maternity leave is 16 weeks, and it is fully paid. This information is sourced from the leave_policy.md document.",
-    "retrieved_sources": [
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer accurately reflects the information provided in the context.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-29",
-    "kind": "edge",
-    "question": "What is the approval authority for a Professional Grade employee's leave request?",
-    "answer": "The approval authority for a Professional Grade employee's leave request is the HR Manager. This is based on the information provided in the leave_policy.md document, specifically section 6.2 Approval Authority.\n\nReference: leave_policy.md",
-    "retrieved_sources": [
-      "leave_policy.md",
-      "conduct_and_travel.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer correctly identifies the HR Manager as the approval authority for Professional Grade employees, supported by the retrieved context.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-30",
-    "kind": "edge",
-    "question": "What is the review date for the leave policy?",
-    "answer": "The next review date for the leave policy is scheduled for January 2027. This information is sourced from the document leave_policy.md.",
-    "retrieved_sources": [
-      "leave_policy.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer directly matches the information provided in the context, and the review date is correctly stated.",
-    "passed": true,
-    "failure_category": "none"
   }
 ]

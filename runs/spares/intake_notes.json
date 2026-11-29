@@ -1,0 +1,29 @@
+{
+  "topics_checked": 10,
+  "overrides": [],
+  "coverage": {
+    "Part numbers and their descriptions": 1.0,
+    "Unit prices and lead times": 1.0,
+    "Supplier information": 1.0,
+    "Warranty periods": 1.0,
+    "Lead time commitments and late delivery penalties": 1.0,
+    "Minimum order values": 1.0,
+    "Purchase order approval authorities": 1.0,
+    "Returns and rejection of non-conforming parts": 1.0,
+    "Urgent and vessel-down order procedures": 1.0,
+    "Customs clearance and import duties for parts shipped into India": 0.143
+  },
+  "unknown_terms": {
+    "Customs clearance and import duties for parts shipped into India": [
+      "clearance",
+      "customs",
+      "duties",
+      "import",
+      "india",
+      "shipped"
+    ]
+  },
+  "refusals_dropped_as_contradictory": [
+    "Non-urgent order procedures"
+  ]
+}

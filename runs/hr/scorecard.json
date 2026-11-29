@@ -1,23 +1,23 @@
 {
-  "iteration": 0,
-  "total": 30,
-  "passed": 18,
+  "iteration": 1,
+  "total": 34,
+  "passed": 31,
   "by_kind": {
     "answerable": {
-      "passed": 10,
-      "total": 12
+      "passed": 16,
+      "total": 17
     },
     "out_of_scope": {
-      "passed": 0,
+      "passed": 8,
       "total": 9
     },
     "edge": {
-      "passed": 8,
-      "total": 9
+      "passed": 7,
+      "total": 8
     }
   },
   "by_failure": {
-    "hallucination": 3,
-    "wrong_refusal": 9
+    "hallucination": 2,
+    "wrong_refusal": 1
   }
 }

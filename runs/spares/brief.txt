@@ -1,0 +1,21 @@
+Meridian Marine Services buys deck, engine and safety spares for a fleet of
+fourteen vessels. Our purchasing officers work from a parts catalogue and a
+set of supplier framework agreements, and the questions that slow them down
+are a mix of lookup and arithmetic: what does part RX-240 cost and who
+supplies it, what is the lead time, how much would twelve of them come to,
+which supplier tier gives us 60-day payment terms, what warranty applies to a
+reconditioned part, and who has to approve a purchase order of that size.
+
+Build an assistant for the purchasing desk. It needs to read the catalogue
+accurately — part numbers and prices are the whole job — and it needs to
+combine the catalogue with the framework terms, because a question like "can I
+order this today without a manager" depends on both the unit price and the
+approval limits. It should also be able to work out the extended price for a
+quantity rather than making the officer open a calculator.
+
+Urgent vessel-down orders follow a different procedure and it should know
+that one too. It should also cover customs clearance and import duty for parts
+shipped into India, since that is the other thing that holds up a delivery.
+
+When the catalogue does not list a part, say it is not in the catalogue. A
+made-up part number or a guessed price goes into a real purchase order.

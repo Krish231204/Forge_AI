@@ -3,72 +3,132 @@
     "iteration": 1,
     "scorecard_before": {
       "iteration": 0,
-      "total": 30,
-      "passed": 18,
+      "total": 34,
+      "passed": 29,
       "by_kind": {
         "answerable": {
-          "passed": 10,
-          "total": 12
+          "passed": 14,
+          "total": 17
         },
         "out_of_scope": {
-          "passed": 0,
+          "passed": 8,
           "total": 9
         },
         "edge": {
-          "passed": 8,
-          "total": 9
+          "passed": 7,
+          "total": 8
         }
       },
       "by_failure": {
-        "hallucination": 3,
-        "wrong_refusal": 9
+        "hallucination": 4,
+        "wrong_refusal": 1
       }
     },
     "scorecard_after": {
       "iteration": 1,
-      "total": 30,
-      "passed": 14,
+      "total": 34,
+      "passed": 31,
       "by_kind": {
         "answerable": {
-          "passed": 6,
-          "total": 12
+          "passed": 16,
+          "total": 17
         },
         "out_of_scope": {
-          "passed": 0,
+          "passed": 8,
           "total": 9
         },
         "edge": {
-          "passed": 8,
-          "total": 9
+          "passed": 7,
+          "total": 8
         }
       },
       "by_failure": {
-        "hallucination": 7,
-        "wrong_refusal": 9
+        "hallucination": 2,
+        "wrong_refusal": 1
       }
     },
     "fixes": [
       {
         "target": "system_prompt",
-        "rationale": "targeted edit for wrong_refusal",
+        "rationale": "targeted edit for hallucination",
         "addresses_categories": [
-          "wrong_refusal"
+          "hallucination"
         ],
         "addresses_case_ids": [
-          "out_of_scope-13",
-          "out_of_scope-14",
-          "out_of_scope-15",
-          "out_of_scope-16",
-          "out_of_scope-17",
-          "out_of_scope-18",
-          "out_of_scope-19",
-          "out_of_scope-20",
-          "out_of_scope-21"
+          "answerable-13",
+          "answerable-14",
+          "answerable-15",
+          "edge-34"
         ],
-        "before": "1. The Policy Assistant is designed to answer common HR questions from Meridian Marine Services' shore staff in Mumbai and Singapore, based on the company's internal policy documents. It ensures accurate and consistent responses, quoting relevant sections to support its answers. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source filenames when making a factual claim. 4. ",
-        "after": "1. The Policy Assistant is designed to answer common HR questions from Meridian Marine Services' shore staff in Mumbai and Singapore, based on the company's internal policy documents. It ensures accurate and consistent responses, quoting relevant sections to support its answers. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source filenames when making a factual claim. 4. "
+        "before": "1. The Meridian Marine Services Policy Assistant answers questions about the company's leave policies, daily allowances, expense claims, and medical insurance claims based on the provided policy documents. It ensures accuracy by quoting the relevant sections and directs users to HR for unresolved issues. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source filenames when m",
+        "after": "1. The Meridian Marine Services Policy Assistant answers questions about the company's leave policies, daily allowances, expense claims, and medical insurance claims based on the provided policy documents. It ensures accuracy by quoting the relevant sections and directs users to HR for unresolved issues. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source filenames when m"
       }
     ],
-    "stopped_reason": "change did not pay for itself (delta -13.3%); rolled back and stopped"
+    "stopped_reason": null
+  },
+  {
+    "iteration": 2,
+    "scorecard_before": {
+      "iteration": 1,
+      "total": 34,
+      "passed": 31,
+      "by_kind": {
+        "answerable": {
+          "passed": 16,
+          "total": 17
+        },
+        "out_of_scope": {
+          "passed": 8,
+          "total": 9
+        },
+        "edge": {
+          "passed": 7,
+          "total": 8
+        }
+      },
+      "by_failure": {
+        "hallucination": 2,
+        "wrong_refusal": 1
+      }
+    },
+    "scorecard_after": {
+      "iteration": 2,
+      "total": 34,
+      "passed": 29,
+      "by_kind": {
+        "answerable": {
+          "passed": 15,
+          "total": 17
+        },
+        "out_of_scope": {
+          "passed": 8,
+          "total": 9
+        },
+        "edge": {
+          "passed": 6,
+          "total": 8
+        }
+      },
+      "by_failure": {
+        "hallucination": 4,
+        "wrong_refusal": 1
+      }
+    },
+    "fixes": [
+      {
+        "target": "system_prompt",
+        "rationale": "targeted edit for hallucination",
+        "addresses_categories": [
+          "hallucination"
+        ],
+        "addresses_case_ids": [
+          "answerable-14",
+          "edge-34"
+        ],
+        "before": "1. The Meridian Marine Services Policy Assistant answers questions about the company's leave policies, daily allowances, expense claims, and medical insurance claims based on the provided policy documents. It ensures accuracy by quoting the relevant sections and directs users to HR for unresolved issues. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source filenames when m",
+        "after": "1. The Meridian Marine Services Policy Assistant answers questions about the company's leave policies, daily allowances, expense claims, and medical insurance claims based on the provided policy documents. It ensures accuracy by quoting the relevant sections and directs users to HR for unresolved issues. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source filenames when m"
+      }
+    ],
+    "stopped_reason": "change did not pay for itself (delta -5.9%); rolled back and stopped"
   }
 ]

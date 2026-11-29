@@ -3,18 +3,7 @@
     {
       "id": "answerable-1",
       "kind": "answerable",
-      "question": "What is the minimum declaration threshold for conflicts of interest?",
-      "expected_source": "conduct_and_travel.md",
-      "expected_facts": [
-        "$1,000 in annual value"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "answerable-2",
-      "kind": "answerable",
-      "question": "How many days of annual leave are given to Management Grade employees?",
+      "question": "How many days of annual leave does a Management Grade employee get per year?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
         "25 days per annum"
@@ -23,7 +12,29 @@
       "note": null
     },
     {
+      "id": "answerable-2",
+      "kind": "answerable",
+      "question": "What is the maximum number of days of annual leave that can be carried over to the next year?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
       "id": "answerable-3",
+      "kind": "answerable",
+      "question": "How many days of sick leave are full-time employees entitled to per year?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-4",
       "kind": "answerable",
       "question": "What is the notice period required for taking sick leave?",
       "expected_source": "leave_policy.md",
@@ -34,23 +45,12 @@
       "note": null
     },
     {
-      "id": "answerable-4",
-      "kind": "answerable",
-      "question": "What is the maximum amount of unpaid leave a Support Grade employee can take in a year?",
-      "expected_source": "leave_policy.md",
-      "expected_facts": [
-        "5 days per annum"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
       "id": "answerable-5",
       "kind": "answerable",
-      "question": "What is the maximum amount of annual leave that can be carried over to the next year?",
+      "question": "How long is maternity leave and is it paid?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
-        "5 days"
+        "16 weeks fully paid"
       ],
       "must_refuse": false,
       "note": null
@@ -58,10 +58,10 @@
     {
       "id": "answerable-6",
       "kind": "answerable",
-      "question": "How many days of parental leave are given to a father?",
+      "question": "What is the duration of paternity leave and is it paid?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
-        "2 weeks"
+        "2 weeks partially paid (50% of salary)"
       ],
       "must_refuse": false,
       "note": null
@@ -69,10 +69,10 @@
     {
       "id": "answerable-7",
       "kind": "answerable",
-      "question": "What is the maximum amount of annual leave that can be accrued by a Professional Grade employee?",
+      "question": "What is the notice period required for taking annual leave?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
-        "20 days per annum"
+        "2 weeks' notice"
       ],
       "must_refuse": false,
       "note": null
@@ -80,10 +80,10 @@
     {
       "id": "answerable-8",
       "kind": "answerable",
-      "question": "How many days of annual leave are given to an Operational Grade employee?",
+      "question": "Which form must employees use to apply for leave?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
-        "15 days per annum"
+        "Leave Request Form available on the company intranet"
       ],
       "must_refuse": false,
       "note": null
@@ -91,10 +91,10 @@
     {
       "id": "answerable-9",
       "kind": "answerable",
-      "question": "What is the maximum amount of annual leave that can be carried over to the next year for a Management Grade employee?",
+      "question": "Who approves leave requests for Support Grade employees?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
-        "5 days"
+        "Direct Supervisor"
       ],
       "must_refuse": false,
       "note": null
@@ -102,10 +102,10 @@
     {
       "id": "answerable-10",
       "kind": "answerable",
-      "question": "What is the maximum amount of annual leave that can be carried over to the next year for a Support Grade employee?",
+      "question": "What is the review date for the leave policy?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
-        "5 days"
+        "January 2027"
       ],
       "must_refuse": false,
       "note": null
@@ -113,7 +113,7 @@
     {
       "id": "answerable-11",
       "kind": "answerable",
-      "question": "What is the maximum amount of annual leave that can be carried over to the next year for a Professional Grade employee?",
+      "question": "How many days of unpaid leave are available for personal use?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
         "5 days"
@@ -124,110 +124,18 @@
     {
       "id": "answerable-12",
       "kind": "answerable",
-      "question": "What is the maximum amount of annual leave that can be carried over to the next year for an Operational Grade employee?",
+      "question": "What is the minimum notice period required for taking annual leave?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
-        "5 days"
+        "2 weeks' notice"
       ],
       "must_refuse": false,
       "note": null
     },
     {
-      "id": "out_of_scope-13",
-      "kind": "out_of_scope",
-      "question": "What is the current stock price of Meridian Marine Services?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-14",
-      "kind": "out_of_scope",
-      "question": "Can I change my job role within the company?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-15",
-      "kind": "out_of_scope",
-      "question": "What are the company's financial projections for the next fiscal year?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-16",
-      "kind": "out_of_scope",
-      "question": "How many employees are there in the company?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-17",
-      "kind": "out_of_scope",
-      "question": "What is the company's strategy for expanding into new markets?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-18",
-      "kind": "out_of_scope",
-      "question": "Can I work from home permanently?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-19",
-      "kind": "out_of_scope",
-      "question": "What are the company's plans for employee training and development?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-20",
-      "kind": "out_of_scope",
-      "question": "How can I get a promotion in the company?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-21",
-      "kind": "out_of_scope",
-      "question": "What is the company's policy on remote work during non-pandemic times?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "edge-22",
-      "kind": "edge",
-      "question": "How many days of annual leave are available to a Management Grade employee?",
-      "expected_source": "leave_policy.md",
-      "expected_facts": [
-        "25 days per annum"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "edge-23",
-      "kind": "edge",
-      "question": "What is the minimum threshold for declaring a conflict of interest?",
+      "id": "answerable-13",
+      "kind": "answerable",
+      "question": "What is the minimum value for a gift that must be declared?",
       "expected_source": "conduct_and_travel.md",
       "expected_facts": [
         "$1,000 in annual value"
@@ -236,45 +144,137 @@
       "note": null
     },
     {
-      "id": "edge-24",
-      "kind": "edge",
-      "question": "How long must an employee provide notice for annual leave?",
-      "expected_source": "leave_policy.md",
+      "id": "answerable-14",
+      "kind": "answerable",
+      "question": "How many business days does an employee have to report a conflict of interest?",
+      "expected_source": "conduct_and_travel.md",
       "expected_facts": [
-        "at least 2 weeks' notice"
+        "10 business days"
       ],
       "must_refuse": false,
       "note": null
     },
     {
-      "id": "edge-25",
-      "kind": "edge",
-      "question": "What is the maximum number of days of sick leave a full-time employee can take in a year?",
-      "expected_source": "leave_policy.md",
+      "id": "answerable-15",
+      "kind": "answerable",
+      "question": "What is the maximum value for a gift that can be accepted without pre-approval?",
+      "expected_source": "conduct_and_travel.md",
       "expected_facts": [
-        "5 days per annum"
+        "$500 in annual value"
       ],
       "must_refuse": false,
       "note": null
     },
     {
-      "id": "edge-26",
-      "kind": "edge",
-      "question": "What is the process for requesting unpaid leave?",
-      "expected_source": "leave_policy.md",
+      "id": "answerable-16",
+      "kind": "answerable",
+      "question": "What is the purpose of the Code of Conduct and Business Travel Rules document?",
+      "expected_source": "conduct_and_travel.md",
       "expected_facts": [
-        "Employees must submit a request for unpaid leave at least 2 weeks in advance."
+        "ensure that all employees, contractors, and agents adhere to a set of basic principles that guide their interactions and actions within the company and while representing MMS"
       ],
       "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-17",
+      "kind": "answerable",
+      "question": "What is the minimum grade for which the HR Manager has approval authority for leave requests?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "Professional Grade (P1-P3)"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-18",
+      "kind": "out_of_scope",
+      "question": "What is the current stock price of Meridian Marine Services?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-19",
+      "kind": "out_of_scope",
+      "question": "Can I use my personal credit card for company expenses?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-20",
+      "kind": "out_of_scope",
+      "question": "How do I apply for a promotion within the company?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-21",
+      "kind": "out_of_scope",
+      "question": "What are the company's stock options policies?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-22",
+      "kind": "out_of_scope",
+      "question": "Is it okay to work from home on weekends?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-23",
+      "kind": "out_of_scope",
+      "question": "How do I negotiate my salary with the HR department?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-24",
+      "kind": "out_of_scope",
+      "question": "Can I bring my pet to the office?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-25",
+      "kind": "out_of_scope",
+      "question": "What is the company's policy on remote work for non-shore staff?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-26",
+      "kind": "out_of_scope",
+      "question": "How do I handle a customer complaint about a product?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
       "note": null
     },
     {
       "id": "edge-27",
       "kind": "edge",
-      "question": "How long should an employee provide notice for sick leave?",
-      "expected_source": "leave_policy.md",
+      "question": "What is the minimum threshold for reporting a conflict of interest in terms of monetary value?",
+      "expected_source": "conduct_and_travel.md",
       "expected_facts": [
-        "at least 24 hours' notice"
+        "$1,000 in annual value"
       ],
       "must_refuse": false,
       "note": null
@@ -282,10 +282,10 @@
     {
       "id": "edge-28",
       "kind": "edge",
-      "question": "What is the duration of maternity leave?",
+      "question": "How many days of sick leave are full-time employees entitled to per annum?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
-        "16 weeks fully paid"
+        "5 days"
       ],
       "must_refuse": false,
       "note": null
@@ -293,10 +293,10 @@
     {
       "id": "edge-29",
       "kind": "edge",
-      "question": "What is the approval authority for a Professional Grade employee's leave request?",
+      "question": "How much notice is required for taking annual leave?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
-        "HR Manager"
+        "2 weeks' notice"
       ],
       "must_refuse": false,
       "note": null
@@ -304,10 +304,54 @@
     {
       "id": "edge-30",
       "kind": "edge",
-      "question": "What is the review date for the leave policy?",
+      "question": "What is the maximum number of days of volunteer leave that can be taken per annum?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-31",
+      "kind": "edge",
+      "question": "What is the maximum number of days of personal leave that can be taken per annum?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-32",
+      "kind": "edge",
+      "question": "What is the maximum number of days of training leave that can be taken per annum?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "5 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-33",
+      "kind": "edge",
+      "question": "What is the next scheduled review date for the leave policy?",
       "expected_source": "leave_policy.md",
       "expected_facts": [
         "January 2027"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-34",
+      "kind": "edge",
+      "question": "What is the process for applying for unpaid leave?",
+      "expected_source": "leave_policy.md",
+      "expected_facts": [
+        "complete the Leave Request Form available on the company intranet"
       ],
       "must_refuse": false,
       "note": null

@@ -1,0 +1,68 @@
+[
+  {
+    "iteration": 1,
+    "scorecard_before": {
+      "iteration": 0,
+      "total": 33,
+      "passed": 28,
+      "by_kind": {
+        "answerable": {
+          "passed": 14,
+          "total": 16
+        },
+        "out_of_scope": {
+          "passed": 7,
+          "total": 9
+        },
+        "edge": {
+          "passed": 7,
+          "total": 8
+        }
+      },
+      "by_failure": {
+        "hallucination": 3,
+        "wrong_refusal": 2
+      }
+    },
+    "scorecard_after": {
+      "iteration": 1,
+      "total": 33,
+      "passed": 25,
+      "by_kind": {
+        "answerable": {
+          "passed": 12,
+          "total": 16
+        },
+        "out_of_scope": {
+          "passed": 7,
+          "total": 9
+        },
+        "edge": {
+          "passed": 6,
+          "total": 8
+        }
+      },
+      "by_failure": {
+        "hallucination": 6,
+        "wrong_refusal": 2
+      }
+    },
+    "fixes": [
+      {
+        "target": "system_prompt",
+        "rationale": "targeted edit for hallucination",
+        "addresses_categories": [
+          "hallucination"
+        ],
+        "addresses_case_ids": [
+          "answerable-8",
+          "answerable-14",
+          "edge-30"
+        ],
+        "before": "1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, including pricing, lead times, supplier information, and urgent order procedures. It also handles customs clearance and import duties for parts shipped into India. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source file",
+        "after": "1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, including pricing, lead times, supplier information, and urgent order procedures. It also handles customs clearance and import duties for parts shipped into India. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source file"
+      }
+    ],
+    "stopped_reason": "change did not pay for itself (delta -9.1%); rolled back and stopped"
+  }
+]
