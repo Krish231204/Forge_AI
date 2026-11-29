@@ -201,7 +201,7 @@ section says the same thing from inside the run.
 python -m pytest tests/ -q
 ```
 
-117 tests, no model calls, run in about a second. They cover the parts where
+133 tests, no model calls, run in about a second. They cover the parts where
 being wrong is silent: the deterministic half of the judge, the groundability
 decision table, the calculator's injection guard, tool selection and
 invocation, the checkability filter, the synthesis stripper, the report's
