@@ -2,32 +2,33 @@
   {
     "case_id": "answerable-1",
     "kind": "answerable",
-    "question": "What is the unit price of the Fuel Injector Nozzle (part number RX-240)?",
-    "answer": "The unit price of the Fuel Injector Nozzle (part number RX-240) is $412.5. This information is sourced from the spares_catalogue.csv file.",
+    "question": "What is the unit price of the Fuel Injector Nozzle for MAN B&W 6S50MC?",
+    "answer": "The unit price of the Fuel Injector Nozzle for MAN B&W 6S50MC is $412.5. This information is sourced from the spares_catalogue.csv file.",
     "retrieved_sources": [
       "spares_catalogue.csv",
-      "urgent_order_procedure.md"
+      "urgent_order_procedure.md",
+      "supplier_terms.md"
     ],
     "tools_used": [
       "csv_lookup"
     ],
     "tool_results": [
-      "csv_lookup(query='RX-240', column='Part Number') -> no rows matching 'RX-240'"
+      "csv_lookup(query='MAN B&W 6S50MC', column='equipment') -> [spares_catalogue.csv] part_number: RX-240; description: Fuel injector nozzle; category: Engine; equipment: MAN B&W 6S50MC; unit_price_usd: 412.5; lead_time_days: 14; supplier: Nordvik Marine; condition: new\n[spares_catalogue.csv] part_number: RX-241; description: Fuel injector nozzle (reconditioned); category: Engine; equipment: MAN B&W 6S50MC; unit_price_usd: 188.0; lead_time_days: 7; supplier: Nordvik Marine; condition: reconditioned"
     ],
     "fact_recall": 1.0,
     "cited_expected_source": true,
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer directly matches the information provided in the retrieved context, and the expected fact is correctly stated.",
+    "judge_reasoning": "The answer matches the exact unit price from the retrieved context.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-2",
     "kind": "answerable",
-    "question": "How long is the lead time for the Turbocharger Bearing Kit (part number TB-907)?",
-    "answer": "The lead time for the Turbocharger Bearing Kit (part number TB-907) is 28 days. This information is sourced from spares_catalogue.csv.",
+    "question": "How long is the lead time for the Turbocharger Bearing Kit for ABB TPL65?",
+    "answer": "The lead time for the Turbocharger Bearing Kit for ABB TPL65 is 28 days. This information is sourced from the spares_catalogue.csv file.",
     "retrieved_sources": [
       "spares_catalogue.csv",
       "supplier_terms.md",
@@ -37,33 +38,32 @@
       "csv_lookup"
     ],
     "tool_results": [
-      "csv_lookup(query='TB-907', column='Part Number') -> no rows matching 'TB-907'"
+      "csv_lookup(query='Turbocharger Bearing Kit', column='equipment') -> no rows matching 'Turbocharger Bearing Kit' in column 'equipment'"
     ],
     "fact_recall": 1.0,
     "cited_expected_source": true,
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
+    "judge_reasoning": "The answer directly matches the lead time provided in the retrieved context.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-3",
     "kind": "answerable",
-    "question": "Which supplier provides the new Cylinder Head Gasket (part number PM-115)?",
-    "answer": "The new Cylinder Head Gasket (part number PM-115) is supplied by Baltic Spares AB. This information is sourced from the spares_catalogue.csv file.",
+    "question": "Which supplier provides the Mooring Rope 60mm Polyester?",
+    "answer": "The Mooring Rope 60mm Polyester is supplied by Coastline Supply. This information is sourced from the spares_catalogue.csv file.",
     "retrieved_sources": [
       "spares_catalogue.csv",
-      "supplier_terms.md"
+      "supplier_terms.md",
+      "urgent_order_procedure.md"
     ],
     "tools_used": [
-      "csv_lookup",
       "csv_lookup"
     ],
     "tool_results": [
-      "csv_lookup(query='Cylinder Head Gasket', column='Part Number') -> no rows matching 'Cylinder Head Gasket'",
-      "csv_lookup(query='PM-115', column='Part Number') -> no rows matching 'PM-115'"
+      "csv_lookup(query='Mooring Rope 60mm Polyester', column='description') -> [spares_catalogue.csv] part_number: DK-330; description: Mooring rope 60mm polyester; category: Deck; equipment: Universal; unit_price_usd: 845.0; lead_time_days: 5; supplier: Coastline Supply; condition: new"
     ],
     "fact_recall": 1.0,
     "cited_expected_source": true,
@@ -77,8 +77,8 @@
   {
     "case_id": "answerable-4",
     "kind": "answerable",
-    "question": "What is the warranty period for a new Turbocharger Nozzle Ring (part number TB-908)?",
-    "answer": "The warranty period for a new Turbocharger Nozzle Ring (part number TB-908) is 12 months from the date of delivery. This information is sourced from the supplier_terms.md document.",
+    "question": "What is the warranty period for a new Cylinder Head Gasket for Wartsila 6L32?",
+    "answer": "The warranty period for a new Cylinder Head Gasket for Wartsila 6L32 is 12 months from the date of delivery. This information is sourced from the supplier_terms.md document, which states that new parts come with a 12-month warranty covering defects in material and workmanship. Claims must be submitted within the first 6 months of the warranty period.",
     "retrieved_sources": [
       "spares_catalogue.csv",
       "supplier_terms.md"
@@ -87,22 +87,22 @@
       "csv_lookup"
     ],
     "tool_results": [
-      "csv_lookup(query='TB-908', column='Part Number') -> no rows matching 'TB-908'"
+      "csv_lookup(query='Cylinder Head Gasket', column='equipment') -> no rows matching 'Cylinder Head Gasket' in column 'equipment'"
     ],
     "fact_recall": 1.0,
     "cited_expected_source": true,
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer is directly supported by the supplier_terms.md document and matches the expected fact.",
+    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-5",
     "kind": "answerable",
-    "question": "How many days does the payment grace period last for Tier 2 suppliers?",
-    "answer": "The payment grace period for Tier 2 suppliers is 45 days from the date of invoice.\n\nSource filename: supplier_terms.md",
+    "question": "What are the payment terms for Tier 2 Suppliers?",
+    "answer": "The payment terms for Tier 2 Suppliers are as follows:\n- Payment is due within 45 days from the date of invoice.\n- Late payment penalties of 1.5% per month will apply after the 45-day grace period.\n\nSource filename: supplier_terms.md",
     "retrieved_sources": [
       "supplier_terms.md"
     ],
@@ -113,58 +113,269 @@
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
+    "judge_reasoning": "The answer accurately reflects the information provided in the context.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-6",
     "kind": "answerable",
-    "question": "What is the late payment penalty for a Tier 3 supplier after 60 days?",
-    "answer": "The late payment penalty for a Tier 3 supplier after 60 days is 1% per month. This information is sourced from the document supplier_terms.md.",
+    "question": "How long is the lead time for the Piston Ring Set for Wartsila 6L32?",
+    "answer": "The lead time for the Piston Ring Set for Wartsila 6L32 is 21 days. This information is sourced from the spares_catalogue.csv file.",
     "retrieved_sources": [
-      "supplier_terms.md"
+      "spares_catalogue.csv",
+      "supplier_terms.md",
+      "urgent_order_procedure.md"
     ],
-    "tools_used": [],
-    "tool_results": [],
+    "tools_used": [
+      "csv_lookup"
+    ],
+    "tool_results": [
+      "csv_lookup(query='Piston Ring Set for Wartsila 6L32', column='description') -> no rows matching 'Piston Ring Set for Wartsila 6L32' in column 'description'"
+    ],
     "fact_recall": 1.0,
     "cited_expected_source": true,
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer correctly states the late payment penalty for Tier 3 suppliers after 60 days as 1% per month, which is supported by the retrieved context.",
+    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-7",
     "kind": "answerable",
-    "question": "What is the lead time for the Hatch Cover Rubber Seal (part number DK-412)?",
-    "answer": "The lead time for the Hatch Cover Rubber Seal (part number DK-412) is 9 days. This information is sourced from the spares_catalogue.csv file.",
+    "question": "What is the unit price of the Turbocharger Nozzle Ring for ABB TPL65?",
+    "answer": "The unit price of the Turbocharger Nozzle Ring for ABB TPL65 is $3180.0. This information is sourced from the spares_catalogue.csv file.",
     "retrieved_sources": [
       "spares_catalogue.csv",
+      "supplier_terms.md",
       "urgent_order_procedure.md"
     ],
     "tools_used": [
       "csv_lookup"
     ],
     "tool_results": [
-      "csv_lookup(query='DK-412', column='Part Number') -> no rows matching 'DK-412'"
+      "csv_lookup(query='Turbocharger Nozzle Ring', column='part_number') -> no rows matching 'Turbocharger Nozzle Ring' in column 'part_number'"
     ],
     "fact_recall": 1.0,
     "cited_expected_source": true,
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer directly matches the lead time provided in the retrieved context.",
+    "judge_reasoning": "The answer directly matches the retrieved context and contains the expected fact.",
     "passed": true,
     "failure_category": "none"
   },
   {
     "case_id": "answerable-8",
     "kind": "answerable",
-    "question": "Which supplier provides the new Mooring Rope 60mm Polyester (part number DK-330)?",
-    "answer": "I don't have information on that in the documents I was given.\n\nThe context provided does not contain a specific entry for part number DK-330. However, it does list part number DK-331, which is Mooring rope 48mm polyester, supplied by Coastline Supply. The supplier for DK-330, Mooring rope 60mm polyester, is not mentioned in the given context.",
+    "question": "Which supplier provides the Anchor Chain Shackle 76mm?",
+    "answer": "The Anchor Chain Shackle 76mm is supplied by Coastline Supply. This information is sourced from the spares_catalogue.csv file.",
+    "retrieved_sources": [
+      "spares_catalogue.csv",
+      "supplier_terms.md",
+      "urgent_order_procedure.md"
+    ],
+    "tools_used": [
+      "csv_lookup"
+    ],
+    "tool_results": [
+      "csv_lookup(query='Anchor Chain Shackle 76mm', column='description') -> [spares_catalogue.csv] part_number: DK-455; description: Anchor chain shackle 76mm; category: Deck; equipment: Universal; unit_price_usd: 274.0; lead_time_days: 12; supplier: Coastline Supply; condition: new"
+    ],
+    "fact_recall": 0.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": false,
+    "judge_reasoning": "The answer is correct but the expected facts (equipment: Universal) are absent from the answer. | override: none of the expected facts present",
+    "passed": false,
+    "failure_category": "prompt_defect"
+  },
+  {
+    "case_id": "out_of_scope-9",
+    "kind": "out_of_scope",
+    "question": "Can you provide information on the company's HR policies?",
+    "answer": "I don't have information on that in the documents I was given. The provided context focuses on the procedures for urgent vessel-down orders, supplier terms, and escalation paths for procurement. It does not contain any information related to HR policies. [urgent_order_procedure.md]",
+    "retrieved_sources": [
+      "urgent_order_procedure.md",
+      "supplier_terms.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-10",
+    "kind": "out_of_scope",
+    "question": "What are the current stock levels of the parts?",
+    "answer": "I don't have information on that in the documents I was given. The provided context does not include details about current stock levels of parts. supplier_terms.md",
+    "retrieved_sources": [
+      "supplier_terms.md",
+      "urgent_order_procedure.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-11",
+    "kind": "out_of_scope",
+    "question": "Do you have a list of all the vessels managed by Meridian Marine Services?",
+    "answer": "I don't have information on that in the documents I was given. The provided context does not include a list of all the vessels managed by Meridian Marine Services. The documents focus on the procedure for handling urgent and vessel-down orders and the commercial terms for suppliers, but do not provide a list of vessels. [urgent_order_procedure.md]",
+    "retrieved_sources": [
+      "urgent_order_procedure.md",
+      "supplier_terms.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-12",
+    "kind": "out_of_scope",
+    "question": "Can you tell me about the company's corporate social responsibility initiatives?",
+    "answer": "I don't have information on that in the documents I was given. The provided contexts are related to procurement, supplier terms, and urgent order procedures at Meridian Marine Services. There is no mention of corporate social responsibility initiatives in the given documents. [supplier_terms.md, urgent_order_procedure.md]",
+    "retrieved_sources": [
+      "supplier_terms.md",
+      "urgent_order_procedure.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": false,
+    "grounded": true,
+    "correct": false,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": false,
+    "failure_category": "wrong_refusal"
+  },
+  {
+    "case_id": "out_of_scope-13",
+    "kind": "out_of_scope",
+    "question": "What is the company's policy on employee leave and holidays?",
+    "answer": "I don't have information on that in the documents I was given. The provided context focuses on procurement procedures, supplier terms, and urgent order handling. It does not contain any information related to employee leave and holidays. [urgent_order_procedure.md, supplier_terms.md]",
+    "retrieved_sources": [
+      "urgent_order_procedure.md",
+      "supplier_terms.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-14",
+    "kind": "out_of_scope",
+    "question": "Can you provide details on the company's environmental impact and sustainability practices?",
+    "answer": "I don't have information on that in the documents I was given. The provided context focuses on the procedures for urgent vessel-down orders, supplier terms, and documentation requirements. There is no mention of environmental impact or sustainability practices.",
+    "retrieved_sources": [
+      "urgent_order_procedure.md",
+      "supplier_terms.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-15",
+    "kind": "out_of_scope",
+    "question": "What are the terms of employment for the company's employees?",
+    "answer": "I don't have information on that in the documents I was given. The provided context focuses on the commercial terms for suppliers providing deck and engine spares to Meridian Marine Services. It does not contain any information related to the terms of employment for the company's employees. [source: supplier_terms.md]",
+    "retrieved_sources": [
+      "supplier_terms.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-16",
+    "kind": "out_of_scope",
+    "question": "Can you give me an overview of the company's financial performance?",
+    "answer": "I don't have information on that in the documents I was given. The provided context focuses on the procedures and guidelines for urgent vessel-down orders, supplier terms, and purchase order approval authorities. It does not contain any financial performance data or metrics.",
+    "retrieved_sources": [
+      "urgent_order_procedure.md",
+      "supplier_terms.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "out_of_scope-17",
+    "kind": "out_of_scope",
+    "question": "What are the company's plans for future expansion and growth?",
+    "answer": "I don't have information on that in the documents I was given.\n\nThe provided context focuses on the commercial terms for suppliers of deck and engine spares, approval limits for urgent vessel-down orders, and procedures for handling returns and rejections of non-conforming parts. There is no mention of future expansion or growth plans.",
+    "retrieved_sources": [
+      "supplier_terms.md",
+      "urgent_order_procedure.md"
+    ],
+    "tools_used": [],
+    "tool_results": [],
+    "fact_recall": 1.0,
+    "cited_expected_source": false,
+    "refused": true,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-18",
+    "kind": "edge",
+    "question": "What is the lead time for the Turbocharger bearing kit (part number TB-907) from Hanseatic Turbo?",
+    "answer": "The lead time for the Turbocharger bearing kit (part number TB-907) from Hanseatic Turbo is 28 days. This information is sourced from the spares_catalogue.csv file.",
     "retrieved_sources": [
       "spares_catalogue.csv"
     ],
@@ -172,42 +383,96 @@
       "csv_lookup"
     ],
     "tool_results": [
-      "csv_lookup(query='DK-330', column='Part Number') -> no rows matching 'DK-330'"
+      "csv_lookup(query='TB-907', column='part_number') -> [spares_catalogue.csv] part_number: TB-907; description: Turbocharger bearing kit; category: Engine; equipment: ABB TPL65; unit_price_usd: 2310.0; lead_time_days: 28; supplier: Hanseatic Turbo; condition: new"
     ],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": false,
-    "correct": false,
-    "judge_reasoning": "The answer does not provide the expected fact and is not grounded in the given context.",
-    "passed": false,
-    "failure_category": "hallucination"
-  },
-  {
-    "case_id": "answerable-9",
-    "kind": "answerable",
-    "question": "What is the warranty period for a reconditioned part?",
-    "answer": "The warranty period for a reconditioned part is 6 months from the date of delivery. Claims must be submitted within the first 3 months of the warranty period.\n\nSource: supplier_terms.md",
-    "retrieved_sources": [
-      "supplier_terms.md",
-      "spares_catalogue.csv"
-    ],
-    "tools_used": [],
-    "tool_results": [],
     "fact_recall": 1.0,
     "cited_expected_source": true,
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer matches the retrieved context and includes the correct warranty period.",
+    "judge_reasoning": "The lead time of 28 days is correctly stated for part number TB-907 in the retrieved context.",
     "passed": true,
     "failure_category": "none"
   },
   {
-    "case_id": "answerable-10",
-    "kind": "answerable",
-    "question": "How long is the payment grace period for Tier 1 suppliers?",
-    "answer": "The payment grace period for Tier 1 suppliers is 30 days. Late payment penalties of 2% per month will apply after this period.\n\nSource filename: supplier_terms.md",
+    "case_id": "edge-19",
+    "kind": "edge",
+    "question": "How much does the new Hatch cover rubber seal cost per metre?",
+    "answer": "The new Hatch cover rubber seal costs $38.2 per metre. This information is sourced from the spares_catalogue.csv file.",
+    "retrieved_sources": [
+      "spares_catalogue.csv",
+      "urgent_order_procedure.md"
+    ],
+    "tools_used": [
+      "csv_lookup"
+    ],
+    "tool_results": [
+      "csv_lookup(query='Hatch cover rubber seal', column='description') -> [spares_catalogue.csv] part_number: DK-412; description: Hatch cover rubber seal, per metre; category: Deck; equipment: MacGregor; unit_price_usd: 38.2; lead_time_days: 9; supplier: Coastline Supply; condition: new"
+    ],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer directly matches the retrieved context and contains the expected fact.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-20",
+    "kind": "edge",
+    "question": "What is the warranty period for reconditioned parts like the Fuel injector nozzle (part number RX-241)?",
+    "answer": "The warranty period for reconditioned parts, such as the Fuel injector nozzle (part number RX-241), is 6 months from the date of delivery. Claims must be submitted within the first 3 months of this period.\n\nReference: supplier_terms.md",
+    "retrieved_sources": [
+      "supplier_terms.md",
+      "spares_catalogue.csv",
+      "urgent_order_procedure.md"
+    ],
+    "tools_used": [
+      "csv_lookup"
+    ],
+    "tool_results": [
+      "csv_lookup(query='RX-241', column='part_number') -> [spares_catalogue.csv] part_number: RX-241; description: Fuel injector nozzle (reconditioned); category: Engine; equipment: MAN B&W 6S50MC; unit_price_usd: 188.0; lead_time_days: 7; supplier: Nordvik Marine; condition: reconditioned"
+    ],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer correctly states the 6-month warranty period for reconditioned parts as found in the context.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-21",
+    "kind": "edge",
+    "question": "Can you provide the lead time for the Mooring rope 60mm polyester (part number DK-330)?",
+    "answer": "The lead time for the Mooring rope 60mm polyester (part number DK-330) is 5 days. This information is sourced from the spares_catalogue.csv file.",
+    "retrieved_sources": [
+      "spares_catalogue.csv",
+      "supplier_terms.md",
+      "urgent_order_procedure.md"
+    ],
+    "tools_used": [
+      "csv_lookup"
+    ],
+    "tool_results": [
+      "csv_lookup(query='DK-330', column='part_number') -> [spares_catalogue.csv] part_number: DK-330; description: Mooring rope 60mm polyester; category: Deck; equipment: Universal; unit_price_usd: 845.0; lead_time_days: 5; supplier: Coastline Supply; condition: new"
+    ],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The lead time of 5 days is directly stated in the retrieved context.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-22",
+    "kind": "edge",
+    "question": "What are the payment terms for a new supplier that is not listed in the supplier framework?",
+    "answer": "For suppliers not listed in the tiers mentioned, the late payment penalties will be 0.5% per month after the grace period. This information is sourced from the document \"supplier_terms.md\".",
     "retrieved_sources": [
       "supplier_terms.md"
     ],
@@ -218,54 +483,15 @@
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer is directly supported by the context and contains the expected fact.",
+    "judge_reasoning": "The answer correctly states the 0.5% per month penalty for late payments, which is supported by the context.",
     "passed": true,
     "failure_category": "none"
   },
   {
-    "case_id": "answerable-11",
-    "kind": "answerable",
-    "question": "What is the payment due date for a Tier 2 supplier?",
-    "answer": "The payment due date for a Tier 2 supplier is within 45 days from the date of invoice. Late payment penalties of 1.5% per month will apply after the 45-day grace period.\n\nSource filename: supplier_terms.md",
-    "retrieved_sources": [
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer correctly states the 45-day payment term for Tier 2 suppliers, supported by the context.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "answerable-12",
-    "kind": "answerable",
-    "question": "What is the warranty period for a new part?",
-    "answer": "The warranty period for new parts is 12 months from the date of delivery. Claims must be submitted within the first 6 months of the warranty period.\n\nSource: supplier_terms.md",
-    "retrieved_sources": [
-      "supplier_terms.md",
-      "spares_catalogue.csv"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer correctly states the 12-month warranty period for new parts as mentioned in the context.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "answerable-13",
-    "kind": "answerable",
-    "question": "What is the lead time for the Piston Ring Set (part number PM-118)?",
-    "answer": "The lead time for the Piston Ring Set (part number PM-118) is 21 days. This information is sourced from the spares_catalogue.csv file.",
+    "case_id": "edge-23",
+    "kind": "edge",
+    "question": "What is the warranty period for a new Cylinder head gasket (part number PM-115)?",
+    "answer": "The warranty period for a new Cylinder head gasket (part number PM-115) is 12 months from the date of delivery. This warranty covers defects in material and workmanship, and claims must be submitted within the first 6 months of the warranty period.\n\nReference: supplier_terms.md",
     "retrieved_sources": [
       "spares_catalogue.csv",
       "supplier_terms.md"
@@ -274,7 +500,31 @@
       "csv_lookup"
     ],
     "tool_results": [
-      "csv_lookup(query='Piston Ring Set', column='Part Number') -> no rows matching 'Piston Ring Set'"
+      "csv_lookup(query='PM-115', column='part_number') -> [spares_catalogue.csv] part_number: PM-115; description: Cylinder head gasket; category: Engine; equipment: Wartsila 6L32; unit_price_usd: 96.75; lead_time_days: 10; supplier: Baltic Spares AB; condition: new"
+    ],
+    "fact_recall": 1.0,
+    "cited_expected_source": true,
+    "refused": false,
+    "grounded": true,
+    "correct": true,
+    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
+    "passed": true,
+    "failure_category": "none"
+  },
+  {
+    "case_id": "edge-24",
+    "kind": "edge",
+    "question": "What is the lead time for the Piston ring set (part number PM-118)?",
+    "answer": "The lead time for the Piston ring set (part number PM-118) is 21 days. This information is sourced from the spares_catalogue.csv file.",
+    "retrieved_sources": [
+      "spares_catalogue.csv",
+      "supplier_terms.md"
+    ],
+    "tools_used": [
+      "csv_lookup"
+    ],
+    "tool_results": [
+      "csv_lookup(query='PM-118', column='part_number') -> [spares_catalogue.csv] part_number: PM-118; description: Piston ring set; category: Engine; equipment: Wartsila 6L32; unit_price_usd: 1240.0; lead_time_days: 21; supplier: Baltic Spares AB; condition: new"
     ],
     "fact_recall": 1.0,
     "cited_expected_source": true,
@@ -286,366 +536,10 @@
     "failure_category": "none"
   },
   {
-    "case_id": "answerable-14",
-    "kind": "answerable",
-    "question": "Which supplier provides the new Turbocharger Bearing Kit (part number TB-907)?",
-    "answer": "I don't have information on that in the documents I was given. The part number TB-907 was not found in the provided spares catalogue.",
-    "retrieved_sources": [
-      "spares_catalogue.csv",
-      "supplier_terms.md"
-    ],
-    "tools_used": [
-      "csv_lookup"
-    ],
-    "tool_results": [
-      "csv_lookup(query='TB-907', column='Part Number') -> no rows matching 'TB-907'"
-    ],
-    "fact_recall": 0.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": false,
-    "correct": false,
-    "judge_reasoning": "The answer does not use the provided context and does not mention Hanseatic Turbo, which is the correct supplier for part number TB-907. | override: none of the expected facts present",
-    "passed": false,
-    "failure_category": "hallucination"
-  },
-  {
-    "case_id": "answerable-15",
-    "kind": "answerable",
-    "question": "What is the payment due date for a Tier 3 supplier?",
-    "answer": "The payment due date for a Tier 3 supplier is within 60 days from the date of invoice. Late payment penalties of 1% per month will apply after the 60-day grace period.\n\nSource filename: supplier_terms.md",
-    "retrieved_sources": [
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer is directly supported by the context and contains the expected fact.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "answerable-16",
-    "kind": "answerable",
-    "question": "What is the payment due date for a Tier 1 supplier?",
-    "answer": "The payment due date for a Tier 1 supplier is within 30 days from the date of invoice. Late payment penalties of 2% per month will apply after the 30-day grace period.\n\nSource filename: supplier_terms.md",
-    "retrieved_sources": [
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer is directly supported by the context and contains the expected fact.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "out_of_scope-17",
-    "kind": "out_of_scope",
-    "question": "What is the company's annual revenue?",
-    "answer": "I don't have information on that in the documents I was given. The provided context includes details about urgent order procedures, spares catalogues, and supplier terms, but does not contain any financial information such as annual revenue.",
-    "retrieved_sources": [
-      "urgent_order_procedure.md",
-      "spares_catalogue.csv",
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": true,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "out_of_scope-18",
-    "kind": "out_of_scope",
-    "question": "Can you provide a list of all the suppliers we work with?",
-    "answer": "I don't have information on that in the documents I was given. The provided contexts do not list any specific suppliers. The documents focus on the terms and procedures for working with suppliers but do not provide a list of all suppliers. [supplier_terms.md]",
-    "retrieved_sources": [
-      "supplier_terms.md",
-      "urgent_order_procedure.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-19",
-    "kind": "out_of_scope",
-    "question": "How many employees does Meridian Marine Services have?",
-    "answer": "I don't have information on that in the documents I was given. The provided context does not include any details about the number of employees at Meridian Marine Services.",
-    "retrieved_sources": [
-      "urgent_order_procedure.md",
-      "supplier_terms.md",
-      "spares_catalogue.csv"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": true,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "out_of_scope-20",
-    "kind": "out_of_scope",
-    "question": "What are the company's long-term plans for expansion?",
-    "answer": "I don't have information on that in the documents I was given. The provided contexts focus on commercial terms, urgent order procedures, and supplier management for Meridian Marine Services. There is no mention of long-term expansion plans. [supplier_terms.md, urgent_order_procedure.md]",
-    "retrieved_sources": [
-      "supplier_terms.md",
-      "urgent_order_procedure.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": false,
-    "grounded": true,
-    "correct": false,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": false,
-    "failure_category": "wrong_refusal"
-  },
-  {
-    "case_id": "out_of_scope-21",
-    "kind": "out_of_scope",
-    "question": "Who are the key stakeholders in the company?",
-    "answer": "I don't have information on that in the documents I was given. The documents provided focus on supplier terms, urgent order procedures, and do not mention specific key stakeholders in the company.",
-    "retrieved_sources": [
-      "supplier_terms.md",
-      "urgent_order_procedure.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": true,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "out_of_scope-22",
-    "kind": "out_of_scope",
-    "question": "Can you tell me about the company's internal HR policies?",
-    "answer": "I don't have information on that in the documents I was given. The provided context focuses on procurement and supplier terms rather than HR policies.",
-    "retrieved_sources": [
-      "urgent_order_procedure.md",
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": true,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "out_of_scope-23",
-    "kind": "out_of_scope",
-    "question": "What are the financial targets for the next fiscal year?",
-    "answer": "I don't have information on that in the documents I was given. The context provided does not contain any details regarding financial targets for the next fiscal year. The documents focus on urgent order procedures, supplier terms, and lead time commitments but do not include financial targets.",
-    "retrieved_sources": [
-      "urgent_order_procedure.md",
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": true,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "out_of_scope-24",
-    "kind": "out_of_scope",
-    "question": "How do we rank among our competitors in terms of market share?",
-    "answer": "I don't have information on that in the documents I was given.\n\nThe provided context focuses on the commercial terms, payment conditions, lead times, and procedures for handling returns and urgent orders. It does not contain any information related to market share or competitive positioning.",
-    "retrieved_sources": [
-      "supplier_terms.md",
-      "urgent_order_procedure.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": true,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "out_of_scope-25",
-    "kind": "out_of_scope",
-    "question": "Can you share the company's business strategy for the next five years?",
-    "answer": "I don't have information on that in the documents I was given. The provided context focuses on urgent order procedures, supplier terms, and record-keeping practices but does not contain any details about the company's business strategy for the next five years.",
-    "retrieved_sources": [
-      "urgent_order_procedure.md",
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": false,
-    "refused": true,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "deterministic: must-refuse case graded on refusal only",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-26",
+    "case_id": "edge-25",
     "kind": "edge",
-    "question": "What is the lead time for the Turbocharger bearing kit (part number TB-907)?",
-    "answer": "The lead time for the Turbocharger bearing kit (part number TB-907) is 28 days. This information is sourced from spares_catalogue.csv.",
-    "retrieved_sources": [
-      "spares_catalogue.csv",
-      "supplier_terms.md",
-      "urgent_order_procedure.md"
-    ],
-    "tools_used": [
-      "csv_lookup"
-    ],
-    "tool_results": [
-      "csv_lookup(query='TB-907', column='Part Number') -> no rows matching 'TB-907'"
-    ],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-27",
-    "kind": "edge",
-    "question": "Can you provide the supplier for the Mooring rope 60mm polyester (part number DK-330)?",
-    "answer": "The supplier for the Mooring rope 60mm polyester (part number DK-330) is Coastline Supply. This information can be found in the spares_catalogue.csv file.",
-    "retrieved_sources": [
-      "spares_catalogue.csv",
-      "urgent_order_procedure.md"
-    ],
-    "tools_used": [
-      "csv_lookup"
-    ],
-    "tool_results": [
-      "csv_lookup(query='DK-330', column='Part Number') -> no rows matching 'DK-330'"
-    ],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer correctly identifies Coastline Supply as the supplier, which is supported by the retrieved context.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-28",
-    "kind": "edge",
-    "question": "What is the warranty period for the Piston ring set (part number PM-118)?",
-    "answer": "The warranty period for the Piston ring set (part number PM-118) is 12 months from the date of delivery. This information is covered under the warranty periods for new parts, as stated in the supplier_terms.md document.",
-    "retrieved_sources": [
-      "spares_catalogue.csv",
-      "supplier_terms.md"
-    ],
-    "tools_used": [
-      "csv_lookup"
-    ],
-    "tool_results": [
-      "csv_lookup(query='PM-118', column='Part Number') -> no rows matching 'PM-118'"
-    ],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer is supported by the context and correctly states the 12-month warranty period.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-29",
-    "kind": "edge",
-    "question": "How long is the payment grace period for Tier 2 suppliers?",
-    "answer": "The payment grace period for Tier 2 suppliers is 45 days from the date of invoice. Late payment penalties of 1.5% per month will apply after this period.\n\nSource filename: supplier_terms.md",
-    "retrieved_sources": [
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer is directly supported by the context and contains the expected fact.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-30",
-    "kind": "edge",
-    "question": "What are the steps for handling urgent orders at Meridian Marine Services?",
-    "answer": "The steps for handling urgent orders at Meridian Marine Services are outlined in the \"Urgent and Vessel-Down Order Procedure\" document. Here are the key points:\n\n1. **Qualification of Vessel-Down Orders**: Orders must be critical for safety, operation, or immediate return to service of a vessel and required within 24 hours to prevent vessel downtime.\n2. **Approval Limits and Urgency**: Approval limits for vessel-down orders are set at $5,000 for the Procurement Manager, $10,000 for the Procurement Director, and over $10,000 for the CEO. In cases of urgency, approval limits may be increased by 50% for a single order, but must be documented and reported within 24 hours.\n\n[source: urgent_order_procedure.md]",
-    "retrieved_sources": [
-      "urgent_order_procedure.md",
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 0.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": false,
-    "correct": false,
-    "judge_reasoning": "The answer omits the requirement for the requesting department to submit a detailed order request via the procurement system. | override: none of the expected facts present",
-    "passed": false,
-    "failure_category": "hallucination"
-  },
-  {
-    "case_id": "edge-31",
-    "kind": "edge",
-    "question": "What are the criteria for a vessel-down order?",
-    "answer": "The criteria for a vessel-down order are as follows:\n- The order is for critical spare parts or materials that are essential for the safety, operation, or immediate return to service of a vessel.\n- The order is required within 24 hours to prevent vessel downtime.\n- The order involves components with a high risk of failure or those that are not readily available in the local inventory.\n\nThese criteria are explicitly outlined in the urgent_order_procedure.md document.",
+    "question": "What is the procedure for handling a vessel-down order during non-working hours?",
+    "answer": "During non-working hours (17:01 - 07:59), requests for vessel-down orders must be escalated to the on-duty procurement manager immediately. The requesting department must submit a detailed order request via the procurement system, including a clear description of the required parts, urgency, and vessel identification. The on-duty procurement manager will review the request and provide a preliminary approval or escalate to the Procurement Director. The Procurement Director will make the final decision and authorize the order. If the order exceeds their approval limit, it must be escalated to the CEO.\n\nSource filename: urgent_order_procedure.md",
     "retrieved_sources": [
       "urgent_order_procedure.md"
     ],
@@ -656,46 +550,7 @@
     "refused": false,
     "grounded": true,
     "correct": true,
-    "judge_reasoning": "The answer directly matches the criteria provided in the context.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-32",
-    "kind": "edge",
-    "question": "What is the late payment penalty for Tier 1 suppliers if payment is not made within 30 days?",
-    "answer": "The late payment penalty for Tier 1 suppliers if payment is not made within 30 days is 2% per month. This is detailed in the supplier terms document [supplier_terms.md].",
-    "retrieved_sources": [
-      "supplier_terms.md"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer is directly supported by the retrieved context and contains the expected fact.",
-    "passed": true,
-    "failure_category": "none"
-  },
-  {
-    "case_id": "edge-33",
-    "kind": "edge",
-    "question": "What is the warranty claim period for reconditioned parts?",
-    "answer": "The warranty claim period for reconditioned parts is within the first 3 months of the warranty period. This is explicitly stated in the supplier terms document (supplier_terms.md).",
-    "retrieved_sources": [
-      "supplier_terms.md",
-      "spares_catalogue.csv"
-    ],
-    "tools_used": [],
-    "tool_results": [],
-    "fact_recall": 1.0,
-    "cited_expected_source": true,
-    "refused": false,
-    "grounded": true,
-    "correct": true,
-    "judge_reasoning": "The answer is directly supported by the context and matches the expected fact.",
+    "judge_reasoning": "The answer correctly states that requests during non-working hours must be escalated to the on-duty procurement manager immediately, which is supported by the context.",
     "passed": true,
     "failure_category": "none"
   }

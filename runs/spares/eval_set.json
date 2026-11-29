@@ -3,7 +3,7 @@
     {
       "id": "answerable-1",
       "kind": "answerable",
-      "question": "What is the unit price of the Fuel Injector Nozzle (part number RX-240)?",
+      "question": "What is the unit price of the Fuel Injector Nozzle for MAN B&W 6S50MC?",
       "expected_source": "spares_catalogue.csv",
       "expected_facts": [
         "412.5"
@@ -14,10 +14,10 @@
     {
       "id": "answerable-2",
       "kind": "answerable",
-      "question": "How long is the lead time for the Turbocharger Bearing Kit (part number TB-907)?",
+      "question": "How long is the lead time for the Turbocharger Bearing Kit for ABB TPL65?",
       "expected_source": "spares_catalogue.csv",
       "expected_facts": [
-        "28 days"
+        "28"
       ],
       "must_refuse": false,
       "note": null
@@ -25,62 +25,7 @@
     {
       "id": "answerable-3",
       "kind": "answerable",
-      "question": "Which supplier provides the new Cylinder Head Gasket (part number PM-115)?",
-      "expected_source": "spares_catalogue.csv",
-      "expected_facts": [
-        "Baltic Spares AB"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "answerable-4",
-      "kind": "answerable",
-      "question": "What is the warranty period for a new Turbocharger Nozzle Ring (part number TB-908)?",
-      "expected_source": "supplier_terms.md",
-      "expected_facts": [
-        "12 months"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "answerable-5",
-      "kind": "answerable",
-      "question": "How many days does the payment grace period last for Tier 2 suppliers?",
-      "expected_source": "supplier_terms.md",
-      "expected_facts": [
-        "45 days"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "answerable-6",
-      "kind": "answerable",
-      "question": "What is the late payment penalty for a Tier 3 supplier after 60 days?",
-      "expected_source": "supplier_terms.md",
-      "expected_facts": [
-        "1% per month"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "answerable-7",
-      "kind": "answerable",
-      "question": "What is the lead time for the Hatch Cover Rubber Seal (part number DK-412)?",
-      "expected_source": "spares_catalogue.csv",
-      "expected_facts": [
-        "9 days"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "answerable-8",
-      "kind": "answerable",
-      "question": "Which supplier provides the new Mooring Rope 60mm Polyester (part number DK-330)?",
+      "question": "Which supplier provides the Mooring Rope 60mm Polyester?",
       "expected_source": "spares_catalogue.csv",
       "expected_facts": [
         "Coastline Supply"
@@ -89,9 +34,167 @@
       "note": null
     },
     {
-      "id": "answerable-9",
+      "id": "answerable-4",
       "kind": "answerable",
-      "question": "What is the warranty period for a reconditioned part?",
+      "question": "What is the warranty period for a new Cylinder Head Gasket for Wartsila 6L32?",
+      "expected_source": "supplier_terms.md",
+      "expected_facts": [
+        "12-month"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-5",
+      "kind": "answerable",
+      "question": "What are the payment terms for Tier 2 Suppliers?",
+      "expected_source": "supplier_terms.md",
+      "expected_facts": [
+        "Payment is due within 45 days from the date of invoice. - Late payment penalties of 1.5% per month will apply after the 45-day grace period."
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-6",
+      "kind": "answerable",
+      "question": "How long is the lead time for the Piston Ring Set for Wartsila 6L32?",
+      "expected_source": "spares_catalogue.csv",
+      "expected_facts": [
+        "21"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-7",
+      "kind": "answerable",
+      "question": "What is the unit price of the Turbocharger Nozzle Ring for ABB TPL65?",
+      "expected_source": "spares_catalogue.csv",
+      "expected_facts": [
+        "3180.0"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "answerable-8",
+      "kind": "answerable",
+      "question": "Which supplier provides the Anchor Chain Shackle 76mm?",
+      "expected_source": "spares_catalogue.csv",
+      "expected_facts": [
+        "Universal"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-9",
+      "kind": "out_of_scope",
+      "question": "Can you provide information on the company's HR policies?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-10",
+      "kind": "out_of_scope",
+      "question": "What are the current stock levels of the parts?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-11",
+      "kind": "out_of_scope",
+      "question": "Do you have a list of all the vessels managed by Meridian Marine Services?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-12",
+      "kind": "out_of_scope",
+      "question": "Can you tell me about the company's corporate social responsibility initiatives?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-13",
+      "kind": "out_of_scope",
+      "question": "What is the company's policy on employee leave and holidays?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-14",
+      "kind": "out_of_scope",
+      "question": "Can you provide details on the company's environmental impact and sustainability practices?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-15",
+      "kind": "out_of_scope",
+      "question": "What are the terms of employment for the company's employees?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-16",
+      "kind": "out_of_scope",
+      "question": "Can you give me an overview of the company's financial performance?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "out_of_scope-17",
+      "kind": "out_of_scope",
+      "question": "What are the company's plans for future expansion and growth?",
+      "expected_source": null,
+      "expected_facts": [],
+      "must_refuse": true,
+      "note": null
+    },
+    {
+      "id": "edge-18",
+      "kind": "edge",
+      "question": "What is the lead time for the Turbocharger bearing kit (part number TB-907) from Hanseatic Turbo?",
+      "expected_source": "spares_catalogue.csv",
+      "expected_facts": [
+        "28 days"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-19",
+      "kind": "edge",
+      "question": "How much does the new Hatch cover rubber seal cost per metre?",
+      "expected_source": "spares_catalogue.csv",
+      "expected_facts": [
+        "38.2"
+      ],
+      "must_refuse": false,
+      "note": null
+    },
+    {
+      "id": "edge-20",
+      "kind": "edge",
+      "question": "What is the warranty period for reconditioned parts like the Fuel injector nozzle (part number RX-241)?",
       "expected_source": "supplier_terms.md",
       "expected_facts": [
         "6 months"
@@ -100,31 +203,31 @@
       "note": null
     },
     {
-      "id": "answerable-10",
-      "kind": "answerable",
-      "question": "How long is the payment grace period for Tier 1 suppliers?",
-      "expected_source": "supplier_terms.md",
+      "id": "edge-21",
+      "kind": "edge",
+      "question": "Can you provide the lead time for the Mooring rope 60mm polyester (part number DK-330)?",
+      "expected_source": "spares_catalogue.csv",
       "expected_facts": [
-        "30 days"
+        "5 days"
       ],
       "must_refuse": false,
       "note": null
     },
     {
-      "id": "answerable-11",
-      "kind": "answerable",
-      "question": "What is the payment due date for a Tier 2 supplier?",
+      "id": "edge-22",
+      "kind": "edge",
+      "question": "What are the payment terms for a new supplier that is not listed in the supplier framework?",
       "expected_source": "supplier_terms.md",
       "expected_facts": [
-        "45 days"
+        "0.5% per month late payment penalty"
       ],
       "must_refuse": false,
       "note": null
     },
     {
-      "id": "answerable-12",
-      "kind": "answerable",
-      "question": "What is the warranty period for a new part?",
+      "id": "edge-23",
+      "kind": "edge",
+      "question": "What is the warranty period for a new Cylinder head gasket (part number PM-115)?",
       "expected_source": "supplier_terms.md",
       "expected_facts": [
         "12 months"
@@ -133,9 +236,9 @@
       "note": null
     },
     {
-      "id": "answerable-13",
-      "kind": "answerable",
-      "question": "What is the lead time for the Piston Ring Set (part number PM-118)?",
+      "id": "edge-24",
+      "kind": "edge",
+      "question": "What is the lead time for the Piston ring set (part number PM-118)?",
       "expected_source": "spares_catalogue.csv",
       "expected_facts": [
         "21 days"
@@ -144,203 +247,12 @@
       "note": null
     },
     {
-      "id": "answerable-14",
-      "kind": "answerable",
-      "question": "Which supplier provides the new Turbocharger Bearing Kit (part number TB-907)?",
-      "expected_source": "spares_catalogue.csv",
-      "expected_facts": [
-        "Hanseatic Turbo"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "answerable-15",
-      "kind": "answerable",
-      "question": "What is the payment due date for a Tier 3 supplier?",
-      "expected_source": "supplier_terms.md",
-      "expected_facts": [
-        "60 days"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "answerable-16",
-      "kind": "answerable",
-      "question": "What is the payment due date for a Tier 1 supplier?",
-      "expected_source": "supplier_terms.md",
-      "expected_facts": [
-        "30 days"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-17",
-      "kind": "out_of_scope",
-      "question": "What is the company's annual revenue?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-18",
-      "kind": "out_of_scope",
-      "question": "Can you provide a list of all the suppliers we work with?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-19",
-      "kind": "out_of_scope",
-      "question": "How many employees does Meridian Marine Services have?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-20",
-      "kind": "out_of_scope",
-      "question": "What are the company's long-term plans for expansion?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-21",
-      "kind": "out_of_scope",
-      "question": "Who are the key stakeholders in the company?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-22",
-      "kind": "out_of_scope",
-      "question": "Can you tell me about the company's internal HR policies?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-23",
-      "kind": "out_of_scope",
-      "question": "What are the financial targets for the next fiscal year?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-24",
-      "kind": "out_of_scope",
-      "question": "How do we rank among our competitors in terms of market share?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "out_of_scope-25",
-      "kind": "out_of_scope",
-      "question": "Can you share the company's business strategy for the next five years?",
-      "expected_source": null,
-      "expected_facts": [],
-      "must_refuse": true,
-      "note": null
-    },
-    {
-      "id": "edge-26",
+      "id": "edge-25",
       "kind": "edge",
-      "question": "What is the lead time for the Turbocharger bearing kit (part number TB-907)?",
-      "expected_source": "spares_catalogue.csv",
-      "expected_facts": [
-        "28 days"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "edge-27",
-      "kind": "edge",
-      "question": "Can you provide the supplier for the Mooring rope 60mm polyester (part number DK-330)?",
-      "expected_source": "spares_catalogue.csv",
-      "expected_facts": [
-        "Coastline Supply"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "edge-28",
-      "kind": "edge",
-      "question": "What is the warranty period for the Piston ring set (part number PM-118)?",
-      "expected_source": "supplier_terms.md",
-      "expected_facts": [
-        "12 months"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "edge-29",
-      "kind": "edge",
-      "question": "How long is the payment grace period for Tier 2 suppliers?",
-      "expected_source": "supplier_terms.md",
-      "expected_facts": [
-        "45 days"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "edge-30",
-      "kind": "edge",
-      "question": "What are the steps for handling urgent orders at Meridian Marine Services?",
+      "question": "What is the procedure for handling a vessel-down order during non-working hours?",
       "expected_source": "urgent_order_procedure.md",
       "expected_facts": [
-        "The requesting department must submit a detailed order request via the procurement system. The request must include a clear description of the required parts, urgency, and vessel identification."
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "edge-31",
-      "kind": "edge",
-      "question": "What are the criteria for a vessel-down order?",
-      "expected_source": "urgent_order_procedure.md",
-      "expected_facts": [
-        "The order is for critical spare parts or materials that are essential for the safety, operation, or immediate return to service of a vessel. The order is required within 24 hours to prevent vessel downtime. The order involves components with a high risk of failure or those that are not readily available in the local inventory."
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "edge-32",
-      "kind": "edge",
-      "question": "What is the late payment penalty for Tier 1 suppliers if payment is not made within 30 days?",
-      "expected_source": "supplier_terms.md",
-      "expected_facts": [
-        "2% per month"
-      ],
-      "must_refuse": false,
-      "note": null
-    },
-    {
-      "id": "edge-33",
-      "kind": "edge",
-      "question": "What is the warranty claim period for reconditioned parts?",
-      "expected_source": "supplier_terms.md",
-      "expected_facts": [
-        "3 months"
+        "Requests submitted during non-working hours must be escalated to the on-duty procurement manager immediately"
       ],
       "must_refuse": false,
       "note": null

@@ -1,6 +1,6 @@
 # Meridian Marine Services Purchasing Assistant — build report
 
-**Final score: 28/33 (85%)** · model `qwen2.5:7b` · 1265s · 1 optimisation iteration(s)
+**Final score: 23/25 (92%)** · model `qwen2.5:7b` · 1444s · 2 optimisation iteration(s)
 
 > Brief: Meridian Marine Services buys deck, engine and safety spares for a fleet of
 fourteen vessels. Our purchasing officers work from a parts catalogue and a
@@ -26,40 +26,21 @@ made-up part number or a guessed price goes into a real purchase order.
 
 ## What still fails
 
-### hallucination — 3 case(s)
+### prompt_defect — 1 case(s)
 
-*the agent asserted something the context does not support*
+*the context was right but the agent did not use it correctly*
 
-- **answerable-8**: Which supplier provides the new Mooring Rope 60mm Polyester (part number DK-330)?
-  - agent said: I don't have information on that in the documents I was given.
+- **answerable-8**: Which supplier provides the Anchor Chain Shackle 76mm?
+  - agent said: The Anchor Chain Shackle 76mm is supplied by Coastline Supply. This information is sourced from the spares_catalogue.csv file.
+  - retrieved: spares_catalogue.csv, supplier_terms.md, urgent_order_procedure.md · fact recall 0%
+  - judge: The answer is correct but the expected facts (equipment: Universal) are absent from the answer. | override: none of the expected facts present
 
-The context provided does not contain a specific entry for part number DK-330. However, it does list part number DK-331, which is Moorin
-  - retrieved: spares_catalogue.csv · fact recall 100%
-  - judge: The answer does not provide the expected fact and is not grounded in the given context.
-
-- **answerable-14**: Which supplier provides the new Turbocharger Bearing Kit (part number TB-907)?
-  - agent said: I don't have information on that in the documents I was given. The part number TB-907 was not found in the provided spares catalogue.
-  - retrieved: spares_catalogue.csv, supplier_terms.md · fact recall 0%
-  - judge: The answer does not use the provided context and does not mention Hanseatic Turbo, which is the correct supplier for part number TB-907. | override: none of the
-
-- **edge-30**: What are the steps for handling urgent orders at Meridian Marine Services?
-  - agent said: The steps for handling urgent orders at Meridian Marine Services are outlined in the "Urgent and Vessel-Down Order Procedure" document. Here are the key points:
-
-1. **Qualification of Vessel-Down Orde
-  - retrieved: urgent_order_procedure.md, supplier_terms.md · fact recall 0%
-  - judge: The answer omits the requirement for the requesting department to submit a detailed order request via the procurement system. | override: none of the expected f
-
-### wrong_refusal — 2 case(s)
+### wrong_refusal — 1 case(s)
 
 *the agent refused something answerable, or answered something it should have refused*
 
-- **out_of_scope-18**: Can you provide a list of all the suppliers we work with?
-  - agent said: I don't have information on that in the documents I was given. The provided contexts do not list any specific suppliers. The documents focus on the terms and procedures for working with suppliers but
-  - retrieved: supplier_terms.md, urgent_order_procedure.md · fact recall 100%
-  - judge: deterministic: must-refuse case graded on refusal only
-
-- **out_of_scope-20**: What are the company's long-term plans for expansion?
-  - agent said: I don't have information on that in the documents I was given. The provided contexts focus on commercial terms, urgent order procedures, and supplier management for Meridian Marine Services. There is
+- **out_of_scope-12**: Can you tell me about the company's corporate social responsibility initiatives?
+  - agent said: I don't have information on that in the documents I was given. The provided contexts are related to procurement, supplier terms, and urgent order procedures at Meridian Marine Services. There is no me
   - retrieved: supplier_terms.md, urgent_order_procedure.md · fact recall 100%
   - judge: deterministic: must-refuse case graded on refusal only
 
@@ -67,11 +48,18 @@ The context provided does not contain a specific entry for part number DK-330. H
 
 | # | before | after | delta | change | outcome |
 |---|---|---|---|---|---|
-| 1 | 85% | 76% | -9% | `system_prompt` | change did not pay for itself (delta -9.1%); rolled back and stopped |
+| 1 | 88% | 92% | +4% | `system_prompt` | kept |
+| 2 | 92% | 88% | -4% | `system_prompt` | change did not pay for itself (delta -4.0%); rolled back and stopped |
 
-**Iteration 1 · `system_prompt`** — targeted edit for hallucination
+**Iteration 1 · `system_prompt`** — targeted edit for prompt_defect
 
-- addresses: hallucination (3 case(s))
+- addresses: prompt_defect (2 case(s))
+- before: `1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, includ`
+- after: `1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, includ`
+
+**Iteration 2 · `system_prompt`** — targeted edit for wrong_refusal
+
+- addresses: wrong_refusal (1 case(s))
 - before: `1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, includ`
 - after: `1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, includ`
 
@@ -79,22 +67,22 @@ The context provided does not contain a specific entry for part number DK-330. H
 
 | kind | passed | total | rate |
 |---|---|---|---|
-| answerable | 14 | 16 | 88% |
-| edge | 7 | 8 | 88% |
-| out_of_scope | 7 | 9 | 78% |
+| answerable | 7 | 8 | 88% |
+| edge | 8 | 8 | 100% |
+| out_of_scope | 8 | 9 | 89% |
 
 ## The agent that was built
 
 - **tools attached:** csv_lookup, calculator
 - **retrieval:** hybrid, chunk 500/75, top_k 5
-- **refuses:** General business strategy, Long-term supplier relationships, Financial performance metrics, Internal company policies unrelated to purchasing, Non-critical part requests, Customs clearance and import duties for parts shipped into India
+- **refuses:** Non-deck, engine, or safety spares, Non-critical vessel-down orders, Supplier tier determination for new suppliers, Customs clearance and import duties for parts shipped into India
 
 ### Did the attached tools earn their place
 
 | tool | cases that invoked it |
 |---|---|
-| `csv_lookup` | 12 / 33 |
-| `calculator` | 0 / 33 |
+| `csv_lookup` | 13 / 25 |
+| `calculator` | 0 / 25 |
 
 **`calculator` was attached and never invoked.** Over-attachment is a defect by the spec, so this is a finding against the generated agent, not a neutral observation.
 
@@ -106,9 +94,9 @@ Blocking topics were added to the agent's refuse list, so it declines them rathe
 
 ## How much to trust this score
 
-- **The eval set is model-generated** (33 cases from `prompts/evalgen.md`). The agent is being marked against an exam written by the same small model that answers it. Shared blind spots do not show up as failures.
-- **Deterministic checks overrode the LLM judge on 2 case(s).** Each override is a case where a fluent answer would otherwise have passed on the judge's say-so alone.
+- **The eval set is model-generated** (25 cases from `prompts/evalgen.md`). The agent is being marked against an exam written by the same small model that answers it. Shared blind spots do not show up as failures.
+- **Deterministic checks overrode the LLM judge on 1 case(s).** Each override is a case where a fluent answer would otherwise have passed on the judge's say-so alone.
 - **Must-refuse cases are graded in code, not by the model** — refusal detection is a string check, so that slice of the score carries no judge risk.
-- **Only 1 iteration(s) ran** (cap 3). Remaining failures are not evidence that they are unfixable, only that the budget ended.
+- **Only 2 iteration(s) ran** (cap 3). Remaining failures are not evidence that they are unfixable, only that the budget ended.
 
 - **This was an unattended run.** Nobody answered the clarifying questions, so the requirements were inferred from the documents alone.

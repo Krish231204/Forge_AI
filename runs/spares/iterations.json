@@ -3,66 +3,129 @@
     "iteration": 1,
     "scorecard_before": {
       "iteration": 0,
-      "total": 33,
-      "passed": 28,
+      "total": 25,
+      "passed": 22,
       "by_kind": {
         "answerable": {
-          "passed": 14,
-          "total": 16
+          "passed": 6,
+          "total": 8
         },
         "out_of_scope": {
-          "passed": 7,
+          "passed": 8,
           "total": 9
         },
         "edge": {
-          "passed": 7,
+          "passed": 8,
           "total": 8
         }
       },
       "by_failure": {
-        "hallucination": 3,
-        "wrong_refusal": 2
+        "prompt_defect": 2,
+        "wrong_refusal": 1
       }
     },
     "scorecard_after": {
       "iteration": 1,
-      "total": 33,
-      "passed": 25,
+      "total": 25,
+      "passed": 23,
       "by_kind": {
         "answerable": {
-          "passed": 12,
-          "total": 16
+          "passed": 7,
+          "total": 8
         },
         "out_of_scope": {
-          "passed": 7,
+          "passed": 8,
           "total": 9
         },
         "edge": {
-          "passed": 6,
+          "passed": 8,
           "total": 8
         }
       },
       "by_failure": {
-        "hallucination": 6,
-        "wrong_refusal": 2
+        "prompt_defect": 1,
+        "wrong_refusal": 1
       }
     },
     "fixes": [
       {
         "target": "system_prompt",
-        "rationale": "targeted edit for hallucination",
+        "rationale": "targeted edit for prompt_defect",
         "addresses_categories": [
-          "hallucination"
+          "prompt_defect"
         ],
         "addresses_case_ids": [
-          "answerable-8",
-          "answerable-14",
-          "edge-30"
+          "answerable-1",
+          "answerable-8"
         ],
-        "before": "1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, including pricing, lead times, supplier information, and urgent order procedures. It also handles customs clearance and import duties for parts shipped into India. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source file",
-        "after": "1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, including pricing, lead times, supplier information, and urgent order procedures. It also handles customs clearance and import duties for parts shipped into India. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source file"
+        "before": "1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, including pricing, lead times, supplier information, and urgent vessel-down orders. It also handles customs clearance and import duties for parts shipped into India. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source fi",
+        "after": "1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, including pricing, lead times, supplier information, and urgent vessel-down orders. It also handles customs clearance and import duties for parts shipped into India. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source fi"
       }
     ],
-    "stopped_reason": "change did not pay for itself (delta -9.1%); rolled back and stopped"
+    "stopped_reason": null
+  },
+  {
+    "iteration": 2,
+    "scorecard_before": {
+      "iteration": 1,
+      "total": 25,
+      "passed": 23,
+      "by_kind": {
+        "answerable": {
+          "passed": 7,
+          "total": 8
+        },
+        "out_of_scope": {
+          "passed": 8,
+          "total": 9
+        },
+        "edge": {
+          "passed": 8,
+          "total": 8
+        }
+      },
+      "by_failure": {
+        "prompt_defect": 1,
+        "wrong_refusal": 1
+      }
+    },
+    "scorecard_after": {
+      "iteration": 2,
+      "total": 25,
+      "passed": 22,
+      "by_kind": {
+        "answerable": {
+          "passed": 6,
+          "total": 8
+        },
+        "out_of_scope": {
+          "passed": 8,
+          "total": 9
+        },
+        "edge": {
+          "passed": 8,
+          "total": 8
+        }
+      },
+      "by_failure": {
+        "prompt_defect": 2,
+        "wrong_refusal": 1
+      }
+    },
+    "fixes": [
+      {
+        "target": "system_prompt",
+        "rationale": "targeted edit for wrong_refusal",
+        "addresses_categories": [
+          "wrong_refusal"
+        ],
+        "addresses_case_ids": [
+          "out_of_scope-12"
+        ],
+        "before": "1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, including pricing, lead times, supplier information, and urgent vessel-down orders. It also handles customs clearance and import duties for parts shipped into India. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source fi",
+        "after": "1. The assistant is designed to assist purchasing officers at Meridian Marine Services by answering questions related to deck, engine, and safety spares, including pricing, lead times, supplier information, and urgent vessel-down orders. It also handles customs clearance and import duties for parts shipped into India. 2. Answer ONLY from the retrieved context provided at runtime. 3. Cite source fi"
+      }
+    ],
+    "stopped_reason": "change did not pay for itself (delta -4.0%); rolled back and stopped"
   }
 ]

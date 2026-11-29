@@ -1,5 +1,5 @@
 {
-  "tool_reasoning": "The brief requires the assistant to answer questions involving arithmetic, such as calculating the total price for a quantity of parts. The 'csv_lookup' tool is necessary to retrieve part numbers and their associated prices from the spares catalogue.",
+  "tool_reasoning": "csv_lookup is necessary for looking up part numbers, descriptions, unit prices, and lead times. calculator is needed for computing extended prices for quantities.",
   "tools_dropped_by_validator": [],
   "retrieval_derived_from": {
     "documents": 3,

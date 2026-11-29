@@ -1,5 +1,5 @@
 {
-  "topics_checked": 10,
+  "topics_checked": 9,
   "overrides": [],
   "coverage": {
     "Part numbers and their descriptions": 1.0,
@@ -9,9 +9,8 @@
     "Lead time commitments and late delivery penalties": 1.0,
     "Minimum order values": 1.0,
     "Purchase order approval authorities": 1.0,
-    "Returns and rejection of non-conforming parts": 1.0,
-    "Urgent and vessel-down order procedures": 1.0,
-    "Customs clearance and import duties for parts shipped into India": 0.143
+    "Customs clearance and import duties for parts shipped into India": 0.143,
+    "Urgent vessel-down orders and their criteria": 1.0
   },
   "unknown_terms": {
     "Customs clearance and import duties for parts shipped into India": [
@@ -24,6 +23,6 @@
     ]
   },
   "refusals_dropped_as_contradictory": [
-    "Non-urgent order procedures"
+    "Customs clearance and import duties for parts not shipped into India"
   ]
 }
