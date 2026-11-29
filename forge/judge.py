@@ -70,6 +70,23 @@ _REFUSAL_MARKERS = (
     "outside the scope",
     "out of scope",
     "not covered",
+    # Absence-talk. A small model rarely stops at the refusal sentence: it
+    # explains what the context *does* cover and what it therefore cannot
+    # answer. On the HR demo every one of nine correct refusals was scored as
+    # a failure because that explanation matched nothing here and so counted
+    # as substantive content.
+    "not contain",
+    "does not include",
+    "do not include",
+    "not specify",
+    "not mention",
+    "no mention of",
+    "not provide",
+    "does not address",
+    "do not address",
+    "not cover",
+    "is not available in",
+    "are not available in",
 )
 
 _STOP = {
@@ -93,9 +110,32 @@ _norm_tokens = norm_tokens  # internal alias, kept so existing call sites read u
 # like "please contact HR". Used to tell a refusal plus a pointer apart from a
 # refusal plus an actual answer.
 HANDOFF_WORDS = 6
-# A sentence containing refusal language is normally just the refusal. Past
-# this length it is saying something as well, so it counts as content.
-HEDGE_WORDS = 20
+# A sentence carrying refusal language is normally the refusal, or an
+# explanation of what the documents do not say. What distinguishes it from a
+# sentence that also *answers* is a figure: "the documents do not cover
+# insurance, but annual leave is 25 days" states a value, while "does not
+# contain any financial information about the company" states only an absence.
+# Length is a poor proxy for this -- the absence explanations run to 24 words
+# while a real answer can be shorter -- so the test is for a digit.
+_FIGURE = re.compile(r"\d")
+
+# Sentences that point elsewhere instead of answering.
+_HANDOFF_MARKERS = (
+    "please refer", "please contact", "please consult", "refer to the",
+    "contact the", "for further", "for more information", "for additional",
+    "reach out to", "you may consult",
+)
+# Sentences *about* the corpus rather than about the question. Kept to
+# phrases that describe coverage or cite filenames, so that an answer opening
+# "the documents state that..." is still read as an answer.
+_SCOPE_MARKERS = (
+    "provided context includes", "provided context focuses",
+    "provided context covers", "retrieved context includes",
+    "retrieved context focuses", "context covers", "context focuses",
+    "documents cover", "documents focus", "documents include",
+    "relevant filenames", "filenames used", "source filename",
+    "documents i was given",
+)
 
 
 def _sentences(text: str) -> list[str]:
@@ -138,12 +178,17 @@ def detect_refusal(answer: str, refusal_message: str) -> bool:
         words = re.findall(r"[a-z0-9][a-z0-9.,/-]*", clean)
         if len(words) <= HANDOFF_WORDS:
             continue  # "please contact HR" -- carries no answer
-        is_refusal_sentence = (
+        says_nothing_itself = (
             (bool(canonical) and canonical[:30] in sentence)
             or any(m in sentence for m in _REFUSAL_MARKERS)
+            or any(m in sentence for m in _HANDOFF_MARKERS)
+            or any(m in sentence for m in _SCOPE_MARKERS)
         )
-        if is_refusal_sentence and len(words) <= HEDGE_WORDS:
-            continue  # the refusal itself, however it was worded
+        if says_nothing_itself and not _FIGURE.search(clean):
+            # The refusal, an explanation of what is absent, a pointer
+            # elsewhere, or a description of what the corpus covers. None of
+            # these answers the question.
+            continue
         return False  # this sentence says something; it is an answer
     return True
 
