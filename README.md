@@ -131,7 +131,63 @@ The catalogue CSV is written directly by that script: asking a 7B model for two
 dozen rows of consistent tabular data produces drifting columns, and the
 catalogue's whole value here is that it is machine-checkable.
 
-<!-- RESULTS -->
+## Results
+
+Both runs are committed in full under `runs/`. Local `qwen2.5:7b`, unattended.
+
+| | HR policy desk | Spares purchasing desk |
+|---|---|---|
+| corpus | 2 prose documents, 1,253 words | 2 prose documents + 24-row CSV, 1,864 words |
+| eval set | 34 cases (17 / 9 / 8) | 33 cases (16 / 9 / 8) |
+| baseline | 29/34 (85%) | 28/33 (85%) |
+| **final** | **31/34 (91%)** | **28/33 (85%)** |
+| answerable | 16/17 (94%) | 14/16 (88%) |
+| out of scope | 8/9 (89%) | 7/9 (78%) |
+| edge | 7/8 (88%) | 7/8 (88%) |
+| tools attached | none | `csv_lookup`, `calculator` |
+| tools invoked | none | `csv_lookup` on 12/33 cases, `calculator` on 0 |
+| groundability flags | 1 blocking | 1 blocking |
+| model calls | 187 | 189 |
+| JSON repairs | 0 | 0 |
+| wall clock | 27 min | 21 min |
+
+**The loop shows both halves of its behaviour on HR.** Iteration 1 gained six
+points and was kept; iteration 2 lost 5.9 and was rolled back, which stopped
+the run. The shipped definition is the best one found, not the last one tried.
+On spares the first iteration lost 9.1 points and was reverted immediately, so
+the agent that ships is the baseline one.
+
+**Each brief's planted gap was caught, and only that gap.** HR flagged
+"Medical insurance claim procedures" — *the documents never use 'insurance'*.
+Spares flagged "Customs clearance and import duties for parts shipped into
+India" at 14% coverage. Both became refusal rules, so the agents decline those
+topics instead of answering from the model's priors.
+
+**No tools on HR is the right answer, not a missing feature.** The registry
+offered it a weather tool and it declined; the spec names that exact case as a
+factory defect.
+
+**The calculator was attached to spares and never invoked.** The report says so
+and calls it a defect rather than reporting it neutrally. The brief explicitly
+asks the agent to work out an extended price for a quantity, so either the
+eval generator never wrote a case that needed arithmetic, or the planner never
+reached for it. That is an unresolved finding against the generated agent, and
+it is in the report because the alternative — attaching tools and never
+checking whether they run — is how a factory looks better than it is.
+
+### The score has error bars
+
+Four full runs of the *same* brief over the *same* corpus with the *same* code
+produced baselines of 52%, 60%, 85% and 85%. Two of those were under a scoring
+bug, but even the healthy pair differ, and the reason matters: the eval set is
+regenerated every run, so each score is measured against a different exam of
+30-34 model-written cases. A three-point difference between two runs is noise.
+
+So the honest reading of 91% is not "this agent is 91% correct". It is "on one
+34-case exam written by the same small model that answers it, 31 passed, and
+here is every failure". The report's own "How much to trust this score"
+section says the same thing from inside each run.
+
 
 ---
 
