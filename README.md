@@ -8,6 +8,16 @@ that explains what still does not work.
 Everything runs locally against [Ollama](https://ollama.com). No API keys, no
 network calls except the optional weather tool.
 
+<!-- demo-video -->
+## Demo video
+
+https://drive.google.com/file/d/1ZZxVnSu85QP_aF9Dtwvl0gvNuyqlNLGU/view?usp=sharing
+
+A walkthrough of an unattended build, the groundability guard catching a
+planted gap, the report's failures, the optimiser rolling back a change
+that lost points, and the produced agent answering and refusing.
+<!-- /demo-video -->
+
 Python 3.12 (3.10+ for the type syntax), and Ollama running locally.
 
 ```bash
